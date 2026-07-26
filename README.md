@@ -179,6 +179,25 @@ toggles, keyboard-openable cards, and `prefers-reduced-motion` respected.
 
 ---
 
+## Deploying
+
+The repo includes `render.yaml`, a [Render](https://render.com) Blueprint that deploys the whole
+app — API and built frontend together — as one free web service, so there's no separate frontend
+host and no CORS to configure:
+
+1. Go to `https://render.com/deploy?repo=<this repo's URL>`.
+2. Render reads `render.yaml` and proposes one service. Confirm the service name (it decides your
+   URL, e.g. `https://ajwain.onrender.com`).
+3. When prompted for `CORS_ORIGIN`, paste that same URL back in.
+4. Deploy. `JWT_SECRET` is generated for you automatically.
+
+This is genuinely free, but worth knowing: Render's free tier spins a service down after 15
+minutes of no traffic, and its local disk doesn't survive a restart — so on the free plan, the
+SQLite database resets periodically rather than persisting indefinitely. For data that always
+sticks, the database would need to move to a separately-hosted Postgres instance (e.g. Supabase's
+free tier); the app still uses `better-sqlite3` directly today, so that's a real migration, not a
+config change.
+
 ## Notes for production
 
 The server validates its own configuration at startup (`src/lib/env.ts`) and refuses to boot if

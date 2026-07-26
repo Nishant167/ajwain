@@ -1,6 +1,9 @@
 import 'dotenv/config'; // load server/.env into process.env before anything reads it
 import './lib/env.js'; // validated first: exits the process if config is missing/unsafe
 import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import cors from 'cors';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import rateLimit from 'express-rate-limit';
@@ -16,6 +19,8 @@ import { reviewsRouter } from './routes/reviews.js';
 import { settingsRouter } from './routes/settings.js';
 import { subjectsRouter } from './routes/subjects.js';
 import { worklogRouter } from './routes/worklog.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const app = express();
 const PORT = env.PORT;
@@ -151,6 +156,19 @@ v1.use('/subjects', subjectsRouter);
 
 app.use('/api/v1', v1);
 app.use('/api', v1);
+
+// Serve the built web app from the same service so a single free host can run
+// the whole thing with no cross-origin config. Only present after `npm run
+// build` has produced web/dist; in local dev the Vite dev server (port 5173)
+// serves the frontend instead and proxies /api to this server, so this block
+// is simply skipped.
+const clientDist = path.resolve(__dirname, '../../web/dist');
+if (fs.existsSync(clientDist)) {
+  app.use(express.static(clientDist));
+  app.get(/^\/(?!api).*/, (_req, res) => {
+    res.sendFile(path.join(clientDist, 'index.html'));
+  });
+}
 
 app.use((_req, res) => res.status(404).json({ error: 'That endpoint does not exist.' }));
 

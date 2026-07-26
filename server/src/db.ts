@@ -1,8 +1,13 @@
 import Database from 'better-sqlite3';
 import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const DB_PATH = process.env.DB_PATH ?? resolve(process.cwd(), 'data/ajwa-in.db');
+// Resolved relative to this file (server/dist/db.js -> server/data/ajwa-in.db)
+// rather than process.cwd(), so it lands in the same place no matter what
+// directory the start command happens to be invoked from.
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const DB_PATH = process.env.DB_PATH ?? resolve(__dirname, '../data/ajwa-in.db');
 
 mkdirSync(dirname(DB_PATH), { recursive: true });
 

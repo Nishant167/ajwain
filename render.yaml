@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: ajwain
+    runtime: node
+    plan: free
+    buildCommand: npm run install:all && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Render generates a long random value for this automatically — nothing
+      # to fill in.
+      - key: JWT_SECRET
+        generateValue: true
+      # Same-origin deployment (this service serves the built frontend too),
+      # so this mostly just satisfies the server's own startup check. Set it
+      # to this service's own URL, e.g. https://ajwain.onrender.com — Render
+      # shows you the exact URL on this setup screen before you deploy.
+      - key: CORS_ORIGIN
+        sync: false
