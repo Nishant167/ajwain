@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Switch } from '../components/primitives';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
@@ -124,6 +125,53 @@ function GroupsSettings() {
   );
 }
 
+function DangerZone() {
+  const { resetAccount } = useData();
+  const navigate = useNavigate();
+  const [confirmText, setConfirmText] = useState('');
+  const [resetting, setResetting] = useState(false);
+
+  const canReset = confirmText.trim().toUpperCase() === 'RESET';
+
+  async function handleReset() {
+    setResetting(true);
+    const ok = await resetAccount();
+    setResetting(false);
+    if (ok) {
+      setConfirmText('');
+      navigate('/dashboard');
+    }
+  }
+
+  return (
+    <section className="panel danger-zone" style={{ maxWidth: 620, marginTop: 18 }}>
+      <h3>Danger zone</h3>
+      <p className="setting-hint" style={{ marginTop: -8, marginBottom: 14 }}>
+        Permanently deletes every issue, logged focus block, review, and group on this account.
+        Your sign-in stays intact — you're not deleting the account, just everything in it. This
+        cannot be undone.
+      </p>
+      <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+        <input
+          className="input"
+          style={{ maxWidth: 160 }}
+          placeholder="Type RESET"
+          value={confirmText}
+          onChange={(e) => setConfirmText(e.target.value)}
+          aria-label="Type RESET to confirm"
+        />
+        <button
+          className="btn btn-danger"
+          disabled={!canReset || resetting}
+          onClick={() => void handleReset()}
+        >
+          {resetting ? 'Clearing…' : 'Reset my data'}
+        </button>
+      </div>
+    </section>
+  );
+}
+
 export function SettingsView() {
   const { user, signOut } = useAuth();
   const { settings, saveSettings } = useData();
@@ -230,6 +278,8 @@ export function SettingsView() {
       </section>
 
       <GroupsSettings />
+
+      <DangerZone />
 
       <section className="panel" style={{ maxWidth: 620, marginTop: 18 }}>
         <h3>Keyboard shortcuts</h3>

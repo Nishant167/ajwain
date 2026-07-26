@@ -139,6 +139,8 @@ export const api = {
 
   deleteSubject: (id: Subject) => request<{ ok: true }>(`/subjects/${id}`, { method: 'DELETE' }),
 
+  resetAccount: () => request<{ ok: true }>('/account/reset', { method: 'POST' }),
+
   briefing: () => request<Briefing>('/insights/briefing'),
 
   productivityScore: () => request<ProductivityScore>('/insights/score'),

@@ -47,6 +47,7 @@ type DataValue = {
   ) => Promise<void>;
   deleteSubject: (id: Subject) => Promise<boolean>;
   reorderSubjects: (ids: Subject[]) => Promise<void>;
+  resetAccount: () => Promise<boolean>;
   refresh: () => Promise<void>;
 };
 
@@ -328,6 +329,19 @@ export function DataProvider({ children }: { children: ReactNode }) {
     [subjects, fail]
   );
 
+  const resetAccount = useCallback(async (): Promise<boolean> => {
+    try {
+      await api.resetAccount();
+      setActiveIssueId(null);
+      await refresh();
+      notify('All data cleared. Fresh start.');
+      return true;
+    } catch (err) {
+      fail(err);
+      return false;
+    }
+  }, [fail, notify, refresh]);
+
   const activeIssue = useMemo(() => {
     const chosen = issues.find((i) => i.id === activeIssueId);
     if (chosen) return chosen;
@@ -365,12 +379,13 @@ export function DataProvider({ children }: { children: ReactNode }) {
       updateSubject,
       deleteSubject,
       reorderSubjects,
+      resetAccount,
       refresh,
     }),
     [
       issues, worklog, summary, reviews, settings, subjects, loading, activeIssueId, activeIssue,
       createIssue, updateIssue, deleteIssue, toggleSubtask, logWork, gradeReview, saveSettings,
-      getSubject, createSubject, updateSubject, deleteSubject, reorderSubjects, refresh,
+      getSubject, createSubject, updateSubject, deleteSubject, reorderSubjects, resetAccount, refresh,
     ]
   );
 

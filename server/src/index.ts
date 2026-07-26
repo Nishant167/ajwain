@@ -13,6 +13,7 @@ import { db } from './db.js';
 import { env } from './lib/env.js';
 import { logger } from './lib/logger.js';
 import { authRouter } from './routes/auth.js';
+import { accountRouter } from './routes/account.js';
 import { insightsRouter } from './routes/insights.js';
 import { issuesRouter } from './routes/issues.js';
 import { reviewsRouter } from './routes/reviews.js';
@@ -147,6 +148,7 @@ app.get('/api/health', (_req, res) => {
 // remove it once nothing depends on it.
 const v1 = express.Router();
 v1.use('/auth', authRouter);
+v1.use('/account', accountRouter);
 v1.use('/issues', issuesRouter);
 v1.use('/insights', insightsRouter);
 v1.use('/reviews', reviewsRouter);
