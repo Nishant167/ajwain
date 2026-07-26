@@ -1,0 +1,88 @@
+/*
+  ajwa-in design tokens — Atlassian Design System foundations, greened to the
+  ajwa-in logo (deep forest #0F3122 + olive #6E7A2E, seed-tan for accents).
+  Neutrals, elevation, spacing and typography follow ADS; the single brand accent
+  is green. Semantic variable names are kept so components restyle from here.
+*/
+
+:root {
+  --bg: #f7f8f9;
+  --surface: #ffffff;
+  --surface-sunken: #f1f2f4;
+  --surface-hover: #f1f2f4;
+
+  --border: #dfe1e6;
+  --border-strong: #b3b9c4;
+
+  --text: #172b4d;
+  --text-muted: #44546f;
+  --text-dim: #626f86;
+
+  /* brand — ajwa-in forest green */
+  --accent: #245f3a;
+  --accent-hover: #1b4a2d;
+  --accent-soft: #e7efe9;
+  --accent-ring: rgba(36, 95, 58, 0.3);
+  --accent-ink: #ffffff;
+
+  --danger: #c9372c;
+  --danger-soft: #ffeceb;
+  --positive: #5f7a2e;       /* olive — the logo's check colour, for done/progress */
+  --warning: #a54800;
+
+  /* subjects — kept clear of the green brand; literature echoes the seed tan */
+  --subject-math: #5e4db2;        /* purple */
+  --subject-science: #1d7088;     /* teal */
+  --subject-history: #9e4770;     /* plum */
+  --subject-literature: #97643c;  /* seed brown */
+
+  --shadow-card: 0 1px 1px rgba(9, 30, 66, 0.25), 0 0 1px rgba(9, 30, 66, 0.31);
+  --shadow-raised: 0 1px 1px rgba(9, 30, 66, 0.25), 0 0 1px rgba(9, 30, 66, 0.31);
+  --shadow-overlay: 0 8px 12px rgba(9, 30, 66, 0.15), 0 0 1px rgba(9, 30, 66, 0.31);
+
+  --radius-sm: 3px;
+  --radius: 6px;
+  --radius-lg: 8px;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, sans-serif;
+  --font-mono: var(--font-sans);
+
+  --rail-w: 240px;
+  --topbar-h: 56px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root[data-theme='dark'] {
+  --bg: #1d2125;
+  --surface: #22272b;
+  --surface-sunken: #161a1d;
+  --surface-hover: #282e33;
+
+  --border: #2c333a;
+  --border-strong: #454f59;
+
+  --text: #c7d1db;
+  --text-muted: #9fadbc;
+  --text-dim: #8590a2;
+
+  --accent: #93c15c;         /* leaf green for dark surfaces */
+  --accent-hover: #a6d070;
+  --accent-soft: rgba(147, 193, 92, 0.16);
+  --accent-ring: rgba(147, 193, 92, 0.4);
+  --accent-ink: #16260c;
+
+  --danger: #f87168;
+  --danger-soft: rgba(248, 113, 104, 0.1);
+  --positive: #93c15c;
+  --warning: #f5cd47;
+
+  --subject-math: #9f8fef;
+  --subject-science: #6cc3e0;
+  --subject-history: #d99ac0;
+  --subject-literature: #c39e79;  /* seed tan */
+
+  --shadow-card: 0 1px 1px rgba(3, 4, 4, 0.5), 0 0 1px rgba(3, 4, 4, 0.6);
+  --shadow-raised: 0 1px 1px rgba(3, 4, 4, 0.5), 0 0 1px rgba(3, 4, 4, 0.6);
+  --shadow-overlay: 0 8px 12px rgba(3, 4, 4, 0.56), 0 0 1px rgba(3, 4, 4, 0.6);
+}

@@ -1,0 +1,251 @@
+import { useState } from 'react';
+import { Switch } from '../components/primitives';
+import { useAuth } from '../context/AuthContext';
+import { useData } from '../context/DataContext';
+import { SUBJECT_COLOR_PALETTE } from '../lib/format';
+import type { Ambient } from '../lib/types';
+
+function GroupsSettings() {
+  const { subjects, createSubject, updateSubject, deleteSubject } = useData();
+  const [name, setName] = useState('');
+  const [keyPrefix, setKeyPrefix] = useState('');
+  const [color, setColor] = useState(SUBJECT_COLOR_PALETTE[0]);
+  const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
+
+  async function add() {
+    if (!name.trim()) {
+      setError('Give the group a name.');
+      return;
+    }
+    if (!keyPrefix.trim()) {
+      setError('Give it a short key, like MATH.');
+      return;
+    }
+    setSaving(true);
+    setError('');
+    const created = await createSubject({
+      name: name.trim(),
+      keyPrefix: keyPrefix.trim(),
+      color,
+    });
+    setSaving(false);
+    if (created) {
+      setName('');
+      setKeyPrefix('');
+      setColor(SUBJECT_COLOR_PALETTE[0]);
+    }
+  }
+
+  return (
+    <section className="panel" style={{ maxWidth: 620, marginTop: 18 }}>
+      <h3>Groups</h3>
+      <p className="setting-hint" style={{ marginTop: -8, marginBottom: 14 }}>
+        Every issue belongs to a group — this app's version of a Jira project. Add as many as
+        you like, in place of the old fixed list.
+      </p>
+
+      {subjects.map((s) => (
+        <div className="group-row" key={s.id}>
+          <span className="group-swatch" style={{ background: s.color }} />
+          <input
+            className="input"
+            value={s.name}
+            aria-label={`Name for ${s.name}`}
+            onChange={(e) => void updateSubject(s.id, { name: e.target.value })}
+          />
+          <input
+            className="input prefix-input"
+            value={s.keyPrefix}
+            maxLength={6}
+            aria-label={`Key prefix for ${s.name}`}
+            onChange={(e) => void updateSubject(s.id, { keyPrefix: e.target.value })}
+          />
+          <span style={{ flex: 1 }} />
+          <button
+            className="btn btn-secondary"
+            disabled={subjects.length <= 1}
+            title={subjects.length <= 1 ? 'Keep at least one group' : `Delete ${s.name}`}
+            onClick={() => void deleteSubject(s.id)}
+          >
+            Delete
+          </button>
+        </div>
+      ))}
+
+      <div className="group-add">
+        <div className="field" style={{ flex: 1 }}>
+          <label htmlFor="group-name">New group</label>
+          <input
+            id="group-name"
+            className="input"
+            placeholder="e.g. French"
+            value={name}
+            onChange={(e) => {
+              setName(e.target.value);
+              setError('');
+            }}
+          />
+        </div>
+        <div className="field">
+          <label htmlFor="group-prefix">Key</label>
+          <input
+            id="group-prefix"
+            className="input prefix-input"
+            placeholder="FR"
+            value={keyPrefix}
+            maxLength={6}
+            onChange={(e) => {
+              setKeyPrefix(e.target.value);
+              setError('');
+            }}
+          />
+        </div>
+        <button className="btn btn-primary" onClick={() => void add()} disabled={saving}>
+          {saving ? 'Adding…' : 'Add group'}
+        </button>
+      </div>
+
+      <div className="swatch-picker" style={{ marginTop: 12 }}>
+        {SUBJECT_COLOR_PALETTE.map((c) => (
+          <button
+            key={c}
+            type="button"
+            className={c === color ? 'swatch active' : 'swatch'}
+            style={{ background: c }}
+            aria-label={`Use color ${c}`}
+            onClick={() => setColor(c)}
+          />
+        ))}
+      </div>
+
+      {error && <div className="auth-error" style={{ marginTop: 12 }}>{error}</div>}
+    </section>
+  );
+}
+
+export function SettingsView() {
+  const { user, signOut } = useAuth();
+  const { settings, saveSettings } = useData();
+
+  return (
+    <>
+      <header className="page-head">
+        <p className="eyebrow">Semester 2 / Settings</p>
+        <h1 className="page-title">Settings</h1>
+        <p className="page-sub">These follow your account, so they apply on any device.</p>
+      </header>
+
+      <section className="panel" style={{ maxWidth: 620 }}>
+        <div className="setting">
+          <div>
+            <div className="setting-label">Signed in as</div>
+            <div className="setting-hint">
+              {user?.name} · {user?.email}
+            </div>
+          </div>
+          <button className="btn btn-secondary" onClick={signOut}>
+            Sign out
+          </button>
+        </div>
+
+        <div className="setting">
+          <div>
+            <div className="setting-label">Dark theme</div>
+            <div className="setting-hint">Switch between paper and obsidian.</div>
+          </div>
+          <Switch
+            label="Dark theme"
+            on={settings.theme === 'dark'}
+            onChange={() =>
+              void saveSettings({ theme: settings.theme === 'dark' ? 'light' : 'dark' })
+            }
+          />
+        </div>
+
+        <div className="setting">
+          <div>
+            <div className="setting-label">Focus block</div>
+            <div className="setting-hint">How much time one completed block logs.</div>
+          </div>
+          <select
+            className="select"
+            value={settings.focusMin}
+            onChange={(e) => void saveSettings({ focusMin: Number(e.target.value) })}
+          >
+            {[15, 25, 45, 60].map((m) => (
+              <option key={m} value={m}>
+                {m} minutes
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="setting">
+          <div>
+            <div className="setting-label">Break</div>
+            <div className="setting-hint">Rest between focus blocks.</div>
+          </div>
+          <select
+            className="select"
+            value={settings.breakMin}
+            onChange={(e) => void saveSettings({ breakMin: Number(e.target.value) })}
+          >
+            {[5, 10, 15].map((m) => (
+              <option key={m} value={m}>
+                {m} minutes
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="setting">
+          <div>
+            <div className="setting-label">Ambient sound</div>
+            <div className="setting-hint">Plays while a focus block is running.</div>
+          </div>
+          <select
+            className="select"
+            value={settings.ambient}
+            onChange={(e) => void saveSettings({ ambient: e.target.value as Ambient })}
+          >
+            <option value="off">Off</option>
+            <option value="rain">Rain</option>
+            <option value="brown">Deep noise</option>
+            <option value="white">White noise</option>
+          </select>
+        </div>
+
+        <div className="setting">
+          <div>
+            <div className="setting-label">Chime</div>
+            <div className="setting-hint">A soft tone marks the end of each block.</div>
+          </div>
+          <Switch
+            label="Completion chime"
+            on={settings.chime}
+            onChange={() => void saveSettings({ chime: !settings.chime })}
+          />
+        </div>
+      </section>
+
+      <GroupsSettings />
+
+      <section className="panel" style={{ maxWidth: 620, marginTop: 18 }}>
+        <h3>Keyboard shortcuts</h3>
+        <div className="setting">
+          <div className="setting-label">Create an issue</div>
+          <span className="chip mono">C</span>
+        </div>
+        <div className="setting">
+          <div className="setting-label">Search issues</div>
+          <span className="chip mono">/</span>
+        </div>
+        <div className="setting">
+          <div className="setting-label">Close a dialog or leave focus mode</div>
+          <span className="chip mono">Esc</span>
+        </div>
+      </section>
+    </>
+  );
+}

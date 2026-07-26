@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Environment files -- never commit real secrets
+.env
+.env.*
+!.env.example
+
+# SQLite data -- user data, not source
+server/data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Build output
+server/dist/
+web/dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor/OS cruft
+.DS_Store
+.vscode/
+.idea/
