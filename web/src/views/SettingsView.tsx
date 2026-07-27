@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate, useOutletContext } from 'react-router-dom';
 import { Switch } from '../components/primitives';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
+import { useAudio } from '../hooks/useAudio';
 import { SUBJECT_COLOR_PALETTE } from '../lib/format';
 import type { Ambient, Mood } from '../lib/types';
 
@@ -214,6 +215,20 @@ export function SettingsView() {
   const { user, signOut } = useAuth();
   const { settings, saveSettings } = useData();
   const { onStartTour } = useOutletContext<ShellContext>();
+  const { startAmbient, stopAmbient } = useAudio();
+  const [previewing, setPreviewing] = useState(false);
+
+  useEffect(() => stopAmbient, [stopAmbient]);
+
+  function togglePreview() {
+    if (previewing) {
+      stopAmbient();
+      setPreviewing(false);
+    } else {
+      startAmbient(settings.ambient);
+      setPreviewing(true);
+    }
+  }
 
   return (
     <>
@@ -301,16 +316,36 @@ export function SettingsView() {
             <div className="setting-label">Ambient sound</div>
             <div className="setting-hint">Plays while a focus block is running.</div>
           </div>
-          <select
-            className="select"
-            value={settings.ambient}
-            onChange={(e) => void saveSettings({ ambient: e.target.value as Ambient })}
-          >
-            <option value="off">Off</option>
-            <option value="rain">Rain</option>
-            <option value="brown">Deep noise</option>
-            <option value="white">White noise</option>
-          </select>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <select
+              className="select"
+              value={settings.ambient}
+              onChange={(e) => {
+                const next = e.target.value as Ambient;
+                void saveSettings({ ambient: next });
+                if (previewing) {
+                  if (next === 'off') {
+                    stopAmbient();
+                    setPreviewing(false);
+                  } else {
+                    startAmbient(next);
+                  }
+                }
+              }}
+            >
+              <option value="off">Off</option>
+              <option value="rain">Rain</option>
+              <option value="brown">Deep noise</option>
+              <option value="white">White noise</option>
+            </select>
+            <button
+              className="btn btn-secondary"
+              onClick={togglePreview}
+              disabled={settings.ambient === 'off'}
+            >
+              {previewing ? 'Stop' : 'Preview'}
+            </button>
+          </div>
         </div>
 
         <div className="setting">

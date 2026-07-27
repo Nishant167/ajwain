@@ -45,14 +45,9 @@ export function AuthView() {
           />
         </div>
 
-        <h1 style={{ fontSize: 20, fontWeight: 600, letterSpacing: '-0.008em', marginBottom: 4 }}>
+        <h1 style={{ fontSize: 20, fontWeight: 600, letterSpacing: '-0.008em', marginBottom: 20 }}>
           {mode === 'signin' ? 'Sign in' : 'Create your account'}
         </h1>
-        <p style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 20 }}>
-          {mode === 'signin'
-            ? 'Pick up where you left off.'
-            : "A blank board — you'll set up your first group in a minute."}
-        </p>
 
         {error && <div className="auth-error">{error}</div>}
 

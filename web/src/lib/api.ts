@@ -61,6 +61,14 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   }
 
   if (!res.ok) {
+    const isAuthEndpoint = path.startsWith('/auth/');
+    if (res.status === 401 && !isAuthEndpoint) {
+      // A token can outlive the account it points to (see requireAuth on the
+      // server). Rather than leave the app quietly failing every request,
+      // drop the stale token and reload straight back to sign-in.
+      setToken(null);
+      if (typeof window !== 'undefined') window.location.assign('/');
+    }
     throw new ApiError(body?.error ?? 'That request could not be completed.', res.status);
   }
   return body as T;
