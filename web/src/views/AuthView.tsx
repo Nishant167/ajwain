@@ -51,7 +51,7 @@ export function AuthView() {
         <p style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 20 }}>
           {mode === 'signin'
             ? 'Pick up where you left off.'
-            : 'You start with a sample semester so the board is never empty.'}
+            : "A blank board — you'll set up your first group in a minute."}
         </p>
 
         {error && <div className="auth-error">{error}</div>}

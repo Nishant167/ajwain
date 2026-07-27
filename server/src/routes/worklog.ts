@@ -33,7 +33,7 @@ worklogRouter.post('/', (req: AuthedRequest, res) => {
   const { issueId, minutes } = parsed.data;
   const loggedOn = parsed.data.loggedOn ?? new Date().toISOString().slice(0, 10);
 
-  let subject = listSubjects(req.userId!)[0]?.id ?? 'general';
+  let subject = listSubjects(req.userId!)[0]?.id;
   if (issueId) {
     const issue = getIssueRow(req.userId!, issueId);
     if (!issue) return res.status(404).json({ error: 'Issue not found.' });
@@ -43,6 +43,9 @@ worklogRouter.post('/', (req: AuthedRequest, res) => {
       db.prepare('UPDATE issues SET status = ?, updated_at = ? WHERE id = ?')
         .run('inprogress', new Date().toISOString(), issueId);
     }
+  }
+  if (!subject) {
+    return res.status(400).json({ error: 'Create a group before logging time.' });
   }
 
   const id = crypto.randomUUID();

@@ -5,6 +5,7 @@ import { useData } from '../context/DataContext';
 import { useTimer } from '../context/TimerContext';
 import { formatClock } from '../lib/format';
 import { CreateIssueDialog } from './CreateIssueDialog';
+import { OnboardingFlow } from './OnboardingFlow';
 import { ZenMode } from './ZenMode';
 
 const ICONS = {
@@ -62,11 +63,18 @@ export function AppShell({
   onSearch: (value: string) => void;
 }) {
   const { user, signOut } = useAuth();
-  const { issues, reviews, settings, saveSettings } = useData();
+  const { issues, reviews, settings, saveSettings, subjects, loading } = useData();
   const dueCount = reviews?.dueCount ?? 0;
   const { running, remaining, zen } = useTimer();
   const navigate = useNavigate();
   const [creating, setCreating] = useState(false);
+  const [showOnboarding, setShowOnboarding] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    if (!loading && showOnboarding === null) {
+      setShowOnboarding(subjects.length === 0);
+    }
+  }, [loading, subjects.length, showOnboarding]);
 
   const sprintCount = issues.filter((i) => i.inSprint && i.status !== 'done').length;
   const backlogCount = issues.filter((i) => !i.inSprint).length;
@@ -227,6 +235,7 @@ export function AppShell({
 
       {creating && <CreateIssueDialog onClose={() => setCreating(false)} />}
       {zen && <ZenMode />}
+      {showOnboarding && <OnboardingFlow onFinish={() => setShowOnboarding(false)} />}
     </>
   );
 }

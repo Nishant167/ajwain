@@ -761,6 +761,56 @@ a {
   border-top: 1px solid var(--border);
 }
 
+.onboarding-dialog .dialog-actions {
+  justify-content: space-between;
+}
+
+.onboarding-dots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.onboarding-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--border-strong);
+}
+
+.onboarding-dot.active {
+  background: var(--accent);
+  width: 18px;
+}
+
+.onboarding-tour {
+  margin-bottom: 4px;
+}
+
+.onboarding-tour-row {
+  display: flex;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.onboarding-tour-row:first-child {
+  border-top: none;
+}
+
+.onboarding-tour-name {
+  flex: 0 0 70px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.onboarding-tour-blurb {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .detail-panel {
   border: 1px solid var(--border);
   border-radius: var(--radius);

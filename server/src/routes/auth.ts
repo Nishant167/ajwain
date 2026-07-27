@@ -3,10 +3,8 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { db } from '../db.js';
 import { requireAuth, signToken, type AuthedRequest } from '../lib/auth.js';
-import { ensureDefaultSubjects } from '../lib/domain.js';
 import { logger } from '../lib/logger.js';
 import { checkLoginAllowed, recordLoginFailure, recordLoginSuccess } from '../lib/loginProtection.js';
-import { seedUser } from '../lib/seed.js';
 
 export const authRouter = Router();
 
@@ -42,8 +40,9 @@ authRouter.post('/register', (req, res) => {
   ).run(id, email.toLowerCase(), name, bcrypt.hashSync(password, 10), now);
   db.prepare('INSERT INTO settings (user_id) VALUES (?)').run(id);
 
-  ensureDefaultSubjects(id);
-  seedUser(id);
+  // Deliberately no seeded groups or sample issues. A brand-new account is
+  // genuinely empty; the frontend's onboarding flow walks a first-time user
+  // through creating their own first group instead of handing them fake data.
 
   res.status(201).json({ token: signToken(id), user: { id, email: email.toLowerCase(), name } });
 });

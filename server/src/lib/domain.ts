@@ -5,13 +5,6 @@ export const TYPES = ['topic', 'assignment', 'exam', 'reading'] as const;
 export const STATUSES = ['todo', 'inprogress', 'inreview', 'done'] as const;
 export const PRIORITIES = ['highest', 'high', 'medium', 'low'] as const;
 
-const DEFAULT_SUBJECTS = [
-  { id: 'math', name: 'Math', keyPrefix: 'MATH', color: '#5e4db2' },
-  { id: 'science', name: 'Science', keyPrefix: 'SCI', color: '#1d7088' },
-  { id: 'history', name: 'History', keyPrefix: 'HIST', color: '#9e4770' },
-  { id: 'literature', name: 'Literature', keyPrefix: 'LIT', color: '#97643c' },
-];
-
 export const subtaskInput = z.object({
   title: z.string().min(1).max(200),
   done: z.boolean().optional().default(false),
@@ -61,21 +54,6 @@ export function getSubject(userId: string, id: string): SubjectRow | undefined {
   return db
     .prepare('SELECT * FROM subjects WHERE user_id = ? AND id = ?')
     .get(userId, id) as SubjectRow | undefined;
-}
-
-/** New accounts start with the same four groups the app used to hardcode. */
-export function ensureDefaultSubjects(userId: string) {
-  const existing = db.prepare('SELECT 1 FROM subjects WHERE user_id = ? LIMIT 1').get(userId);
-  if (existing) return;
-  const now = new Date().toISOString();
-  const insert = db.prepare(
-    `INSERT INTO subjects (id, user_id, name, key_prefix, color, position, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?)`
-  );
-  const run = db.transaction(() => {
-    DEFAULT_SUBJECTS.forEach((s, i) => insert.run(s.id, userId, s.name, s.keyPrefix, s.color, i, now));
-  });
-  run();
 }
 
 function slugify(name: string): string {

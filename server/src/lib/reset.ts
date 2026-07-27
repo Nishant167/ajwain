@@ -6,12 +6,9 @@ import { db } from '../db.js';
   (theme, focus length, etc — those are a device/account preference, not
   "data" in the sense this reset is about).
 
-  Deliberately does NOT recreate the four starter groups afterward. The
-  starter set exists to make a brand-new signup feel non-empty (see
-  ensureDefaultSubjects / seedUser, called only from /auth/register); once
-  someone has an account, resetting should hand back a genuinely blank
-  slate, not the same four defaults again. They can add their own groups
-  from Settings, same as any other group.
+  Doesn't recreate any groups afterward — new and reset accounts both start
+  genuinely empty; the frontend's onboarding flow is what walks someone
+  through creating their own first group, not seeded data.
 
   issues -> subtasks, reviews, review_logs all cascade via the existing
   ON DELETE CASCADE foreign keys, so only the top-level tables need an
