@@ -70,8 +70,8 @@ export function CreateIssueDialog({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="dialog narrow" role="dialog" aria-modal="true" aria-label="Create issue">
-        <h2 className="dialog-title">Create issue</h2>
+      <div className="dialog narrow" role="dialog" aria-modal="true" aria-label="Create task">
+        <h2 className="dialog-title">Create task</h2>
 
         {error && <div className="auth-error">{error}</div>}
 
@@ -242,7 +242,7 @@ export function CreateIssueDialog({
             Cancel
           </button>
           <button className="btn btn-primary" onClick={() => void submit()} disabled={saving}>
-            {saving ? 'Creating…' : 'Create issue'}
+            {saving ? 'Creating…' : 'Create task'}
           </button>
         </div>
       </div>

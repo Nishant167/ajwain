@@ -82,7 +82,7 @@ export function IssueDialog({
               Steps
             </p>
             {issue.subtasks.length === 0 ? (
-              <p style={{ color: 'var(--text-dim)', fontSize: 13 }}>No steps on this issue.</p>
+              <p style={{ color: 'var(--text-dim)', fontSize: 13 }}>No steps on this task.</p>
             ) : (
               <>
                 <div

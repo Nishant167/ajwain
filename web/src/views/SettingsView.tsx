@@ -418,11 +418,11 @@ export function SettingsView() {
       <section className="panel" style={{ maxWidth: 620, marginTop: 18 }}>
         <h3>Keyboard shortcuts</h3>
         <div className="setting">
-          <div className="setting-label">Create an issue</div>
+          <div className="setting-label">Create a task</div>
           <span className="chip mono">C</span>
         </div>
         <div className="setting">
-          <div className="setting-label">Search issues</div>
+          <div className="setting-label">Search tasks</div>
           <span className="chip mono">/</span>
         </div>
         <div className="setting">

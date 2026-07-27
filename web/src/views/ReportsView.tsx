@@ -74,7 +74,7 @@ export function ReportsView() {
         </section>
 
         <section className="panel">
-          <h3>Where issues stand</h3>
+          <h3>Where tasks stand</h3>
           {(['todo', 'inprogress', 'inreview', 'done'] as Status[]).map((status) => {
             const count = summary.byStatus.find((s) => s.status === status)?.count ?? 0;
             const pct = issues.length ? (count / issues.length) * 100 : 0;

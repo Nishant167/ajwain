@@ -39,7 +39,7 @@ export function ZenMode() {
           </div>
         </div>
       ) : (
-        <div className="zen-issue">No issue selected</div>
+        <div className="zen-issue">No task selected</div>
       )}
 
       <div style={{ display: 'flex', gap: 10 }}>

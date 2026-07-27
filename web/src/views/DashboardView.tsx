@@ -4,7 +4,7 @@ import { ProgressRing } from '../components/primitives';
 import { useData } from '../context/DataContext';
 import { useToast } from '../context/ToastContext';
 import { api, ApiError } from '../lib/api';
-import { daysUntil, dueLabel, formatMinutes } from '../lib/format';
+import { daysUntil, formatMinutes } from '../lib/format';
 import type { Briefing, ProductivityScore } from '../lib/types';
 
 const REASON_LABEL: Record<string, string> = {
@@ -57,28 +57,19 @@ export function DashboardView() {
     navigate('/focus');
   };
 
-  const openIssues = useMemo(() => issues.filter((i) => i.status !== 'done'), [issues]);
-
-  const dueSoon = useMemo(
-    () =>
-      openIssues
-        .filter((i) => i.dueDate)
-        .sort((a, b) => (a.dueDate ?? '').localeCompare(b.dueDate ?? ''))
-        .slice(0, 8),
-    [openIssues]
-  );
+  const openTasks = useMemo(() => issues.filter((i) => i.status !== 'done'), [issues]);
 
   const tiles = useMemo(
     () =>
       subjects.map((group) => {
-        const groupIssues = openIssues.filter((i) => i.subject === group.id);
-        const dueThisWeek = groupIssues.filter((i) => {
+        const groupTasks = openTasks.filter((i) => i.subject === group.id);
+        const dueThisWeek = groupTasks.filter((i) => {
           const d = daysUntil(i.dueDate);
           return d !== null && d <= 7;
         }).length;
-        return { group, open: groupIssues.length, dueThisWeek };
+        return { group, open: groupTasks.length, dueThisWeek };
       }),
-    [subjects, openIssues]
+    [subjects, openTasks]
   );
 
   if (loading) return <p className="center-note">Loading your dashboard…</p>;
@@ -88,13 +79,13 @@ export function DashboardView() {
       <header className="page-head">
         <p className="eyebrow">{settings.boardName} / Dashboard</p>
         <h1 className="page-title">Dashboard</h1>
-        <p className="page-sub">Your groups at a glance, and what's coming up next.</p>
+        <p className="page-sub">What to do today, how it's going, and your groups.</p>
       </header>
 
+      {/* ---------- Today: the one thing this page answers first ---------- */}
       <section className="panel coach-panel">
         <div className="coach-head">
-          <span className="eyebrow">Today's briefing</span>
-          {briefing && briefing.streak > 0 && <span className="chip">{briefing.streak}d streak</span>}
+          <h3 style={{ marginBottom: 0 }}>Today</h3>
         </div>
         {insightsLoading || !briefing ? (
           <p className="empty-note">Reading today's board…</p>
@@ -110,86 +101,103 @@ export function DashboardView() {
                 Start {briefing.focusRecommendation.issueKey} · {briefing.focusRecommendation.minutes}m
               </button>
             )}
+
+            <div className="dash-divider" />
+
+            {briefing.priorities.length === 0 ? (
+              <p className="empty-note">Nothing queued for today. Pull something up from Later.</p>
+            ) : (
+              briefing.priorities.map((p) => {
+                const group = getSubject(p.subject);
+                return (
+                  <div className="due-row" key={p.id}>
+                    <span className="group-swatch" style={{ background: group.color }} />
+                    <span className="issue-key">{p.key}</span>
+                    <span className="due-row-title">{p.title}</span>
+                    <span className={p.reason === 'overdue' ? 'chip overdue' : 'chip'}>
+                      {REASON_LABEL[p.reason] ?? p.reason}
+                    </span>
+                  </div>
+                );
+              })
+            )}
+            {briefing.neglectedSubject && (
+              <p className="coach-footnote">
+                {getSubject(briefing.neglectedSubject.subject).name} hasn't had a focus block in{' '}
+                {briefing.neglectedSubject.days} days.
+              </p>
+            )}
           </>
         )}
       </section>
 
-      <div className="insight-grid">
-        <section className="panel">
-          <h3>Today's priorities</h3>
-          {insightsLoading || !briefing ? (
-            <p className="empty-note">Ranking your board…</p>
-          ) : briefing.priorities.length === 0 ? (
-            <p className="empty-note">Nothing queued for today. Pull something up from Later.</p>
-          ) : (
-            briefing.priorities.map((p) => {
-              const group = getSubject(p.subject);
-              return (
-                <div className="due-row" key={p.id}>
-                  <span className="group-swatch" style={{ background: group.color }} />
-                  <span className="issue-key">{p.key}</span>
-                  <span className="due-row-title">{p.title}</span>
-                  <span className={p.reason === 'overdue' ? 'chip overdue' : 'chip'}>
-                    {REASON_LABEL[p.reason] ?? p.reason}
-                  </span>
-                </div>
-              );
-            })
-          )}
-          {briefing?.neglectedSubject && (
-            <p className="coach-footnote">
-              {getSubject(briefing.neglectedSubject.subject).name} hasn't had a focus block in{' '}
-              {briefing.neglectedSubject.days} days.
-            </p>
-          )}
-        </section>
-
-        <section className="panel score-panel">
-          <h3>Productivity score</h3>
-          {insightsLoading || !score ? (
-            <p className="empty-note">Crunching the numbers…</p>
-          ) : !score.hasEnoughData ? (
-            <p className="empty-note">
-              Not enough data yet. Log a focus block or two and a score will show up here.
-            </p>
-          ) : (
-            <>
-              <div className="score-top">
-                <ProgressRing size={92} stroke={9} progress={score.score / 100}>
-                  <div className="score-value">{score.score}</div>
-                </ProgressRing>
-                <div className="score-breakdown">
-                  {(Object.keys(score.breakdown) as (keyof typeof score.breakdown)[]).map((key) => {
-                    const value = score.breakdown[key];
-                    const color =
-                      value < 40 ? 'var(--danger)' : value < 70 ? 'var(--warning)' : 'var(--accent)';
-                    return (
-                      <div className="dist" key={key}>
-                        <span className="dist-label">{SCORE_LABEL[key]}</span>
-                        <div className="dist-track">
-                          <span style={{ width: `${value}%`, background: color }} />
-                        </div>
-                        <span className="dist-value">{value}</span>
+      {/* ---------- Your progress: score + the week's numbers, together ---------- */}
+      <section className="panel" style={{ marginBottom: 22 }}>
+        <h3>Your progress</h3>
+        {insightsLoading || !score ? (
+          <p className="empty-note">Crunching the numbers…</p>
+        ) : !score.hasEnoughData ? (
+          <p className="empty-note">
+            Not enough data yet. Log a focus block or two and your progress will show up here.
+          </p>
+        ) : (
+          <>
+            <div className="score-top">
+              <ProgressRing size={92} stroke={9} progress={score.score / 100}>
+                <div className="score-value">{score.score}</div>
+              </ProgressRing>
+              <div className="score-breakdown">
+                {(Object.keys(score.breakdown) as (keyof typeof score.breakdown)[]).map((key) => {
+                  const value = score.breakdown[key];
+                  const color =
+                    value < 40 ? 'var(--danger)' : value < 70 ? 'var(--warning)' : 'var(--accent)';
+                  return (
+                    <div className="dist" key={key}>
+                      <span className="dist-label">{SCORE_LABEL[key]}</span>
+                      <div className="dist-track">
+                        <span style={{ width: `${value}%`, background: color }} />
                       </div>
-                    );
-                  })}
+                      <span className="dist-value">{value}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+            <div className="bars score-trend">
+              {score.trend.map((t) => (
+                <div className="bar-col" key={t.date} title={`${t.date} · ${t.score}`}>
+                  <div
+                    className={t.score ? 'bar' : 'bar empty'}
+                    style={{ height: `${Math.max(4, t.score)}%` }}
+                  />
                 </div>
+              ))}
+            </div>
+            <div className="dash-divider" />
+            <div className="stat-grid" style={{ marginBottom: 0 }}>
+              <div className="card stat">
+                <div className="stat-value">{formatMinutes(summary?.today ?? 0)}</div>
+                <p className="eyebrow" style={{ marginTop: 4 }}>Logged today</p>
               </div>
-              <div className="bars score-trend">
-                {score.trend.map((t) => (
-                  <div className="bar-col" key={t.date} title={`${t.date} · ${t.score}`}>
-                    <div
-                      className={t.score ? 'bar' : 'bar empty'}
-                      style={{ height: `${Math.max(4, t.score)}%` }}
-                    />
-                  </div>
-                ))}
+              <div className="card stat">
+                <div className="stat-value">{formatMinutes(summary?.week ?? 0)}</div>
+                <p className="eyebrow" style={{ marginTop: 4 }}>This week</p>
               </div>
-            </>
-          )}
-        </section>
-      </div>
+              <div className="card stat">
+                <div className="stat-value">{summary?.streak ?? 0}d</div>
+                <p className="eyebrow" style={{ marginTop: 4 }}>Streak</p>
+              </div>
+              <div className="card stat">
+                <div className="stat-value">{reviews?.dueCount ?? 0}</div>
+                <p className="eyebrow" style={{ marginTop: 4 }}>Due for review</p>
+              </div>
+            </div>
+          </>
+        )}
+      </section>
 
+      {/* ---------- Your groups: browse by subject ---------- */}
+      <h3 style={{ marginBottom: 12 }}>Your groups</h3>
       <div className="group-tiles">
         {tiles.map(({ group, open, dueThisWeek }) => (
           <a
@@ -233,63 +241,6 @@ export function DashboardView() {
             + Add a group
           </span>
         </a>
-      </div>
-
-      <div className="dash-grid">
-        <section className="panel">
-          <h3>Due soon</h3>
-          {dueSoon.length === 0 ? (
-            <p className="empty-note">Nothing with a due date is outstanding. Nice.</p>
-          ) : (
-            dueSoon.map((issue) => {
-              const overdue = (daysUntil(issue.dueDate) ?? 0) < 0;
-              const group = subjects.find((s) => s.id === issue.subject);
-              return (
-                <div className="due-row" key={issue.id}>
-                  <span
-                    className="group-swatch"
-                    style={{ background: group?.color ?? 'var(--text-dim)' }}
-                  />
-                  <span className="issue-key">{issue.key}</span>
-                  <span className="due-row-title">{issue.title}</span>
-                  <span className={overdue ? 'chip overdue' : 'chip'}>
-                    {dueLabel(issue.dueDate)}
-                  </span>
-                </div>
-              );
-            })
-          )}
-        </section>
-
-        <section className="panel">
-          <h3>This week</h3>
-          <div className="stat-grid" style={{ gridTemplateColumns: '1fr 1fr', marginBottom: 0 }}>
-            <div className="card stat">
-              <div className="stat-value">{formatMinutes(summary?.today ?? 0)}</div>
-              <p className="eyebrow" style={{ marginTop: 4 }}>
-                Logged today
-              </p>
-            </div>
-            <div className="card stat">
-              <div className="stat-value">{formatMinutes(summary?.week ?? 0)}</div>
-              <p className="eyebrow" style={{ marginTop: 4 }}>
-                This week
-              </p>
-            </div>
-            <div className="card stat">
-              <div className="stat-value">{summary?.streak ?? 0}d</div>
-              <p className="eyebrow" style={{ marginTop: 4 }}>
-                Streak
-              </p>
-            </div>
-            <div className="card stat">
-              <div className="stat-value">{reviews?.dueCount ?? 0}</div>
-              <p className="eyebrow" style={{ marginTop: 4 }}>
-                Due for review
-              </p>
-            </div>
-          </div>
-        </section>
       </div>
     </>
   );

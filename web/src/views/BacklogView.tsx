@@ -142,7 +142,7 @@ export function BacklogView() {
         <span className="spacer" />
 
         <button className="btn btn-primary" onClick={onCreate}>
-          New issue
+          New task
         </button>
       </div>
 

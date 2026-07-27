@@ -189,7 +189,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
         await api.deleteIssue(id);
         if (activeIssueId === id) setActiveIssueId(null);
         void refreshSummary();
-        notify(`${target?.key ?? 'Issue'} deleted`);
+        notify(`${target?.key ?? 'Task'} deleted`);
       } catch (err) {
         setIssues(previous);
         fail(err);

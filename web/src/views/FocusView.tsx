@@ -74,10 +74,10 @@ export function FocusView() {
               className="select"
               value={activeIssue?.id ?? ''}
               onChange={(e) => setActiveIssueId(e.target.value || null)}
-              aria-label="Choose the issue to log work against"
+              aria-label="Choose the task to log work against"
               style={{ marginBottom: 12 }}
             >
-              {openIssues.length === 0 && <option value="">No open issues</option>}
+              {openIssues.length === 0 && <option value="">No open tasks</option>}
               {openIssues.map((issue) => (
                 <option key={issue.id} value={issue.id}>
                   {issue.key} · {issue.title}

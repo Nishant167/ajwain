@@ -154,7 +154,7 @@ export function AppShell({
               type="search"
               autoFocus
               value={search}
-              placeholder="Search issues"
+              placeholder="Search tasks"
               onChange={(e) => onSearch(e.target.value)}
               onBlur={() => {
                 if (!search) setSearchOpen(false);
@@ -168,7 +168,7 @@ export function AppShell({
             />
           </div>
         ) : (
-          <button className="icon-btn" aria-label="Search issues" onClick={() => setSearchOpen(true)}>
+          <button className="icon-btn" aria-label="Search tasks" onClick={() => setSearchOpen(true)}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round">
               <circle cx="11" cy="11" r="7" />
               <path d="M20 20l-3.5-3.5" />

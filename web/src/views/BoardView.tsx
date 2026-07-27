@@ -132,7 +132,7 @@ export function BoardView() {
               ))}
 
               <button className="column-add" onClick={() => setCreateIn(column.key)}>
-                + Create issue
+                + Create task
               </button>
             </section>
           );

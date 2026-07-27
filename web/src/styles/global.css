@@ -1414,12 +1414,10 @@ a {
   border-top: 1px dashed var(--border);
 }
 
-.insight-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
-  margin-bottom: 26px;
-  align-items: start;
+.dash-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 18px 0;
 }
 
 .score-top {
@@ -1505,13 +1503,6 @@ a {
 .group-tile-stat-label {
   font-size: 11px;
   color: var(--text-dim);
-}
-
-.dash-grid {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 22px;
-  align-items: start;
 }
 
 .due-row {
