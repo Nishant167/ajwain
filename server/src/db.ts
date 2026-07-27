@@ -134,35 +134,3 @@ db.exec(`
     PRIMARY KEY (user_id, id)
   );
 `);
-
-/**
- * Backfill: give any pre-existing account (from before user-defined groups
- * existed) the four groups it was implicitly using, under the same slugs it
- * already has issues filed against, so nothing gets orphaned. Brand-new
- * accounts get the same starting set via ensureDefaultSubjects() at signup.
- */
-function migrateLegacySubjects() {
-  const users = db.prepare('SELECT id FROM users').all() as { id: string }[];
-  if (users.length === 0) return;
-  const hasAny = db.prepare('SELECT 1 FROM subjects WHERE user_id = ? LIMIT 1');
-  const insert = db.prepare(
-    `INSERT OR IGNORE INTO subjects (id, user_id, name, key_prefix, color, position, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?)`
-  );
-  const defaults = [
-    { id: 'math', name: 'Math', keyPrefix: 'MATH', color: '#5e4db2' },
-    { id: 'science', name: 'Science', keyPrefix: 'SCI', color: '#1d7088' },
-    { id: 'history', name: 'History', keyPrefix: 'HIST', color: '#9e4770' },
-    { id: 'literature', name: 'Literature', keyPrefix: 'LIT', color: '#97643c' },
-  ];
-  const now = new Date().toISOString();
-  const run = db.transaction(() => {
-    for (const u of users) {
-      if (hasAny.get(u.id)) continue;
-      defaults.forEach((d, i) => insert.run(d.id, u.id, d.name, d.keyPrefix, d.color, i, now));
-    }
-  });
-  run();
-}
-
-migrateLegacySubjects();
