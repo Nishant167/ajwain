@@ -55,11 +55,5 @@ It's the one place this design spends real boldness. Everywhere else stays quiet
 on purpose — a stressed student needs calm chrome, not a UI competing for attention with the exam
 it's supposed to help them prepare for.
 
-## What this replaced
-
-Earlier versions of this app were styled directly on the Atlassian Design System — the same
-neutral scale, shadow tint, and 3px radius that Jira and Confluence use — with only the accent
-color swapped to green. That was a reasonable way to prototype quickly, but it meant the product's
-*visual* identity belonged to someone else's brief, not this one. Nothing about the underlying
-architecture changed here: `src/styles/tokens.css` is still the single source of truth, and every
-component still restyles from the same semantic variable names it always has.
+`src/styles/tokens.css` is the single source of truth: every semantic variable is defined once,
+and every component restyles from those same names.
