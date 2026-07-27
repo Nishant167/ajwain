@@ -106,7 +106,7 @@ a {
   white-space: nowrap;
 }
 
-/* ADS subtle button: transparent until interacted with */
+/* Buttons stay quiet until interacted with, rather than announcing themselves */
 .btn:hover {
   background: color-mix(in srgb, var(--text) 8%, transparent);
   color: var(--text);
@@ -123,7 +123,7 @@ a {
   color: var(--accent-ink);
 }
 
-/* ADS default button: neutral subtle fill, no border */
+/* Default button: neutral subtle fill, no border */
 .btn-secondary {
   background: color-mix(in srgb, var(--text) 6%, transparent);
   color: var(--text);
@@ -439,7 +439,7 @@ a {
 }
 
 .page-head {
-  margin-bottom: 20px;
+  margin-bottom: 28px;
 }
 
 .page-title {
@@ -731,10 +731,11 @@ a {
 }
 
 .rows-empty {
-  padding: 22px;
+  padding: 34px 22px;
   text-align: center;
   color: var(--text-dim);
-  font-size: 13px;
+  font-size: 13.5px;
+  line-height: 1.6;
   background: var(--surface);
   border: 1px solid var(--border);
   border-top: none;
@@ -977,13 +978,14 @@ a {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-card);
-  padding: 22px;
+  padding: 26px;
 }
 
 .panel h3 {
   font-size: 14px;
-  font-weight: 700;
-  margin-bottom: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin-bottom: 18px;
 }
 
 .timer-panel {
@@ -1381,7 +1383,7 @@ a {
 /* ---------- dashboard ---------- */
 
 .coach-panel {
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 }
 
 .coach-head {
@@ -1415,8 +1417,8 @@ a {
 .insight-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  margin-bottom: 22px;
+  gap: 22px;
+  margin-bottom: 26px;
   align-items: start;
 }
 
@@ -1508,7 +1510,7 @@ a {
 .dash-grid {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
-  gap: 18px;
+  gap: 22px;
   align-items: start;
 }
 
@@ -1534,9 +1536,10 @@ a {
 }
 
 .empty-note {
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--text-dim);
-  padding: 4px 0;
+  line-height: 1.6;
+  padding: 6px 0;
 }
 
 /* ---------- auth ---------- */
