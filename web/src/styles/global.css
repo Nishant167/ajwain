@@ -1296,16 +1296,16 @@ a {
   background: #245f3a;
 }
 .mood-card-swatch[data-mood-preview='calm'] {
-  background: #4a6b52;
+  background: #2c6b74;
 }
 .mood-card-swatch[data-mood-preview='focused'] {
-  background: #1d4a2c;
+  background: #333a6e;
 }
 .mood-card-swatch[data-mood-preview='bright'] {
-  background: #3f7a4a;
+  background: #a6710f;
 }
 .mood-card-swatch[data-mood-preview='gentle'] {
-  background: #5a7a5f;
+  background: #966e78;
 }
 
 .mood-card-label {

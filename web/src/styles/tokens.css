@@ -78,8 +78,8 @@
   --surface-sunken: #131810;
   --surface-hover: #252d20;
 
-  --border: #262e21;
-  --border-strong: #3d4834;
+  --border: #384030;
+  --border-strong: #4f5c42;
 
   --text: #dbe4d2;
   --text-muted: #a4b096;
@@ -111,91 +111,145 @@
 
 /*
   Mood themes — a student says how they're feeling right now (Settings) and
-  the palette, contrast, and geometry shift to match. Not a gimmick layer on
-  top: each one changes real tokens (accent, background warmth, border
-  contrast, corner radius, heading weight), the same tokens everything else
-  in the app already restyles from. Dark mode gets an accent-only version of
-  each — re-deriving every neutral for 4 moods x 2 themes wasn't worth the
-  weight this needed to stay maintainable.
+  the palette, contrast, and geometry shift to match. Each mood gets its own
+  hue family, not just a lighter/darker shade of the brand green — that's
+  what makes them read as genuinely different skins rather than five
+  near-identical variations. Background, border, accent, and the growth-ring
+  gradient all move together; only Neutral keeps the plain brand green.
 */
 
-/* Calm — for a stressed day. Quieter contrast, rounder corners, lighter
-   headings: less visual demand, not less function. */
+/* Calm — for a stressed day. Cool teal-blue: water, not foliage. Quieter
+   contrast, rounder corners, lighter headings. */
 :root[data-mood='calm'] {
-  --bg: #eef1e6;
-  --accent: #4a6b52;
-  --accent-hover: #3d5944;
-  --accent-soft: #e4e9db;
-  --ring-from: #9db98f;
-  --ring-to: #4a6b52;
-  --border: #dde2d0;
+  --bg: #e9f1f1;
+  --surface: #fbfefe;
+  --surface-sunken: #dfeced;
+  --border: #cfe1e1;
+  --border-strong: #9fc4c5;
+  --text: #16292b;
+  --text-muted: #43605f;
+  --accent: #2c6b74;
+  --accent-hover: #22545c;
+  --accent-soft: #dcecec;
+  --accent-ring: rgba(44, 107, 116, 0.3);
+  --ring-from: #8ec8cc;
+  --ring-to: #2c6b74;
   --radius-sm: 4px;
   --radius: 8px;
   --radius-lg: 14px;
   --heading-weight: 400;
 }
 :root[data-theme='dark'][data-mood='calm'] {
-  --accent: #7fae82;
-  --accent-hover: #93bd95;
-  --ring-from: #a6cfa2;
-  --ring-to: #7fae82;
+  --bg: #101a1b;
+  --surface: #172424;
+  --surface-sunken: #0d1516;
+  --border: #263938;
+  --border-strong: #3b5453;
+  --text: #d7e6e6;
+  --text-muted: #8fadac;
+  --accent: #6fb6bc;
+  --accent-hover: #85c4c9;
+  --accent-soft: rgba(111, 182, 188, 0.16);
+  --ring-from: #9fd4d8;
+  --ring-to: #6fb6bc;
   --radius-sm: 4px;
   --radius: 8px;
   --radius-lg: 14px;
   --heading-weight: 400;
 }
 
-/* Focused — for a productive day. Crisper contrast, tighter corners, bolder
-   headings: precision over comfort. */
+/* Focused — for a productive day. Deep indigo-slate: sharp, serious,
+   no visual softness to get distracted by. Crisper contrast, tight corners,
+   bold headings. */
 :root[data-mood='focused'] {
-  --bg: #f3f4ee;
-  --accent: #1d4a2c;
-  --accent-hover: #163a22;
-  --border: #c6cbb0;
-  --border-strong: #9aa382;
-  --text: #14200f;
+  --bg: #eef0f5;
+  --surface: #ffffff;
+  --surface-sunken: #e4e7ef;
+  --border: #cbd0de;
+  --border-strong: #9aa3bf;
+  --text: #161a2e;
+  --text-muted: #454d6b;
+  --accent: #333a6e;
+  --accent-hover: #262c56;
+  --accent-soft: #e2e3f0;
+  --accent-ring: rgba(51, 58, 110, 0.3);
+  --ring-from: #9098d0;
+  --ring-to: #333a6e;
   --radius-sm: 1px;
   --radius: 2px;
   --radius-lg: 6px;
   --heading-weight: 700;
 }
 :root[data-theme='dark'][data-mood='focused'] {
-  --accent: #a3d184;
-  --border-strong: #5a6a4c;
+  --bg: #12131e;
+  --surface: #191b2a;
+  --surface-sunken: #0e0f18;
+  --border: #2c2f47;
+  --border-strong: #454a6f;
+  --text: #dcdef0;
+  --text-muted: #9ba0c8;
+  --accent: #9298d6;
+  --accent-hover: #a7acdf;
+  --accent-soft: rgba(146, 152, 214, 0.16);
+  --ring-from: #b6bae6;
+  --ring-to: #9298d6;
   --radius-sm: 1px;
   --radius: 2px;
   --radius-lg: 6px;
   --heading-weight: 700;
 }
 
-/* Bright — for a happy day. Warmer and livelier without leaving the brand
-   green behind. */
+/* Bright — for a happy day. Warm amber-gold: genuinely vibrant, sunlit,
+   not just "green but 10% warmer." */
 :root[data-mood='bright'] {
-  --bg: #f6f2e2;
-  --accent: #3f7a4a;
-  --accent-hover: #326339;
-  --accent-soft: #eaf1dc;
-  --ring-from: #b7dd8e;
-  --ring-to: #3f7a4a;
-  --warning: #c17f1f;
+  --bg: #faf2dd;
+  --surface: #fffcf3;
+  --surface-sunken: #f3e6c4;
+  --border: #ecd7a3;
+  --border-strong: #d1ac5f;
+  --text: #2e2409;
+  --text-muted: #6b551e;
+  --accent: #a6710f;
+  --accent-hover: #8a5d0c;
+  --accent-soft: #f3e3bc;
+  --accent-ring: rgba(166, 113, 15, 0.3);
+  --ring-from: #edc873;
+  --ring-to: #a6710f;
+  --warning: #b23d24;
   --heading-weight: 600;
 }
 :root[data-theme='dark'][data-mood='bright'] {
-  --accent: #a6d47e;
-  --ring-from: #cfe8a6;
-  --ring-to: #a6d47e;
+  --bg: #1e1608;
+  --surface: #271d0c;
+  --surface-sunken: #150f05;
+  --border: #3d2f11;
+  --border-strong: #5c481c;
+  --text: #f4e6bf;
+  --text-muted: #c2a465;
+  --accent: #e3ae4c;
+  --accent-hover: #edbd63;
+  --accent-soft: rgba(227, 174, 76, 0.16);
+  --ring-from: #f0cd85;
+  --ring-to: #e3ae4c;
   --heading-weight: 600;
 }
 
-/* Gentle — for a low-energy or tired day. Soft contrast, generous corners,
-   slightly larger type: easy on tired eyes, nothing urgent-looking. */
+/* Gentle — for a low-energy or tired day. Soft dusty rose: warm, unhurried,
+   nothing that reads as urgent. Roomier corners, slightly larger type. */
 :root[data-mood='gentle'] {
-  --bg: #f2f2ea;
-  --text: #3a4638;
-  --text-muted: #5c6a52;
-  --accent: #5a7a5f;
-  --accent-hover: #4c6950;
-  --border: #e4e7da;
+  --bg: #f5eeee;
+  --surface: #fffbfb;
+  --surface-sunken: #ecdedf;
+  --border: #e3d0d1;
+  --border-strong: #c7a5a8;
+  --text: #362b2d;
+  --text-muted: #6b5457;
+  --accent: #966e78;
+  --accent-hover: #7c5860;
+  --accent-soft: #f0e2e4;
+  --accent-ring: rgba(150, 110, 120, 0.3);
+  --ring-from: #cfa9b0;
+  --ring-to: #966e78;
   --radius-sm: 4px;
   --radius: 8px;
   --radius-lg: 14px;
@@ -203,7 +257,18 @@
   --base-font-size: 15px;
 }
 :root[data-theme='dark'][data-mood='gentle'] {
-  --accent: #93bd8f;
+  --bg: #1c1516;
+  --surface: #241b1d;
+  --surface-sunken: #130e0f;
+  --border: #362829;
+  --border-strong: #513c3e;
+  --text: #ecdbdc;
+  --text-muted: #b0898c;
+  --accent: #cd9aa3;
+  --accent-hover: #d7adb5;
+  --accent-soft: rgba(205, 154, 163, 0.16);
+  --ring-from: #e0bcc2;
+  --ring-to: #cd9aa3;
   --radius-sm: 4px;
   --radius: 8px;
   --radius-lg: 14px;

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useOutletContext } from 'react-router-dom';
 import { Switch } from '../components/primitives';
 import { useAuth } from '../context/AuthContext';
@@ -218,6 +218,35 @@ export function SettingsView() {
   const { startAmbient, stopAmbient } = useAudio();
   const [previewing, setPreviewing] = useState(false);
 
+  // The board name field saves as you type, but binding the input directly
+  // to settings.boardName and firing saveSettings() on every keystroke means
+  // each keystroke kicks off its own request — if an earlier one's response
+  // lands after a later one, it overwrites what you've since typed. A local
+  // draft + debounce means only one save goes out, for the value you'd
+  // actually settled on.
+  const [boardNameDraft, setBoardNameDraft] = useState(settings.boardName);
+  const boardNameTimer = useRef<number | null>(null);
+  useEffect(() => setBoardNameDraft(settings.boardName), [settings.boardName]);
+
+  function editBoardName(value: string) {
+    setBoardNameDraft(value);
+    if (boardNameTimer.current) window.clearTimeout(boardNameTimer.current);
+    if (!value.trim()) return;
+    boardNameTimer.current = window.setTimeout(() => {
+      void saveSettings({ boardName: value });
+    }, 500);
+  }
+
+  function commitBoardName() {
+    if (boardNameTimer.current) window.clearTimeout(boardNameTimer.current);
+    const trimmed = boardNameDraft.trim();
+    if (!trimmed) {
+      setBoardNameDraft(settings.boardName);
+      return;
+    }
+    void saveSettings({ boardName: trimmed });
+  }
+
   useEffect(() => stopAmbient, [stopAmbient]);
 
   function togglePreview() {
@@ -259,12 +288,13 @@ export function SettingsView() {
           <input
             className="input"
             style={{ maxWidth: 200 }}
-            value={settings.boardName}
+            value={boardNameDraft}
             maxLength={40}
             aria-label="Board name"
-            onChange={(e) => void saveSettings({ boardName: e.target.value })}
-            onBlur={(e) => {
-              if (!e.target.value.trim()) void saveSettings({ boardName: 'My board' });
+            onChange={(e) => editBoardName(e.target.value)}
+            onBlur={commitBoardName}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') e.currentTarget.blur();
             }}
           />
         </div>
