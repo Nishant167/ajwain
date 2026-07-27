@@ -19,7 +19,7 @@ export function FocusView() {
   return (
     <>
       <header className="page-head">
-        <p className="eyebrow">Semester 2 / Focus</p>
+        <p className="eyebrow">{settings.boardName} / Focus</p>
         <h1 className="page-title">Focus</h1>
         <p className="page-sub">
           Finished blocks are logged against the issue you pick, and roll into Reports.

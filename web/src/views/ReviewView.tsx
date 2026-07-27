@@ -78,7 +78,7 @@ function ReviewRow({ card }: { card: ReviewCard }) {
 }
 
 export function ReviewView() {
-  const { reviews, loading } = useData();
+  const { reviews, loading, settings } = useData();
 
   if (loading || !reviews) return <p className="center-note">Loading your reviews…</p>;
 
@@ -87,7 +87,7 @@ export function ReviewView() {
   return (
     <>
       <header className="page-head">
-        <p className="eyebrow">Semester 2 / Review</p>
+        <p className="eyebrow">{settings.boardName} / Review</p>
         <h1 className="page-title">Review</h1>
         <p className="page-sub">
           Mastered topics resurface here just before you'd forget them. Grade your recall and the next

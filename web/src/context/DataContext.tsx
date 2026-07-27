@@ -58,6 +58,7 @@ const DEFAULT_SETTINGS: Settings = {
   ambient: 'off',
   chime: true,
   mood: 'neutral',
+  boardName: 'My board',
 };
 
 const DataContext = createContext<DataValue | null>(null);

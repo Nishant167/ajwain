@@ -233,7 +233,7 @@ export function SettingsView() {
   return (
     <>
       <header className="page-head">
-        <p className="eyebrow">Semester 2 / Settings</p>
+        <p className="eyebrow">{settings.boardName} / Settings</p>
         <h1 className="page-title">Settings</h1>
         <p className="page-sub">These follow your account, so they apply on any device.</p>
       </header>
@@ -249,6 +249,24 @@ export function SettingsView() {
           <button className="btn btn-secondary" onClick={signOut}>
             Sign out
           </button>
+        </div>
+
+        <div className="setting">
+          <div>
+            <div className="setting-label">Board name</div>
+            <div className="setting-hint">Shown across the app, e.g. "Semester 2" or "Finals".</div>
+          </div>
+          <input
+            className="input"
+            style={{ maxWidth: 200 }}
+            value={settings.boardName}
+            maxLength={40}
+            aria-label="Board name"
+            onChange={(e) => void saveSettings({ boardName: e.target.value })}
+            onBlur={(e) => {
+              if (!e.target.value.trim()) void saveSettings({ boardName: 'My board' });
+            }}
+          />
         </div>
 
         <div className="setting">

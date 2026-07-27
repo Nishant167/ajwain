@@ -23,7 +23,7 @@ const SCORE_LABEL: Record<keyof ProductivityScore['breakdown'], string> = {
 };
 
 export function DashboardView() {
-  const { issues, subjects, summary, reviews, loading, getSubject, setActiveIssueId } = useData();
+  const { issues, subjects, summary, reviews, loading, getSubject, setActiveIssueId, settings } = useData();
   const { notify } = useToast();
   const navigate = useNavigate();
 
@@ -86,7 +86,7 @@ export function DashboardView() {
   return (
     <>
       <header className="page-head">
-        <p className="eyebrow">Semester 2 / Dashboard</p>
+        <p className="eyebrow">{settings.boardName} / Dashboard</p>
         <h1 className="page-title">Dashboard</h1>
         <p className="page-sub">Your groups at a glance, and what's coming up next.</p>
       </header>

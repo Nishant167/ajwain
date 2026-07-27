@@ -73,6 +73,16 @@ export function AppShell({
   const [showTour, setShowTour] = useState(false);
   const [avatarMenuOpen, setAvatarMenuOpen] = useState(false);
 
+  // Two-character mark for the board tile, derived from the board's own name
+  // ("Semester 2" -> "S2", "Chemistry" -> "CH") so it stays in sync when
+  // someone renames it.
+  const boardMark = (() => {
+    const words = settings.boardName.trim().split(/\s+/).filter(Boolean);
+    if (words.length === 0) return '\u2014';
+    if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+    return (words[0][0] + words[1][0]).toUpperCase();
+  })();
+
   useEffect(() => {
     if (!loading && showOnboarding === null) {
       setShowOnboarding(subjects.length === 0);
@@ -227,10 +237,10 @@ export function AppShell({
       <div className="shell">
         <nav className="rail">
           <div className="rail-project">
-            <span className="rail-project-mark">S2</span>
+            <span className="rail-project-mark">{boardMark}</span>
             <div>
-              <div className="rail-project-name">Semester 2</div>
-              <div className="rail-project-meta">Study project</div>
+              <div className="rail-project-name">{settings.boardName}</div>
+              <div className="rail-project-meta">Study board</div>
             </div>
           </div>
 

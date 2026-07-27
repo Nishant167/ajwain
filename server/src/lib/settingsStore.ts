@@ -7,6 +7,7 @@ type SettingsRow = {
   ambient: string;
   chime: number;
   mood: string;
+  board_name: string;
 };
 
 export type Mood = 'neutral' | 'calm' | 'focused' | 'bright' | 'gentle';
@@ -18,6 +19,7 @@ export type SettingsShape = {
   ambient: 'off' | 'rain' | 'brown' | 'white';
   chime: boolean;
   mood: Mood;
+  boardName: string;
 };
 
 function shape(row: SettingsRow): SettingsShape {
@@ -28,6 +30,7 @@ function shape(row: SettingsRow): SettingsShape {
     ambient: row.ambient as SettingsShape['ambient'],
     chime: !!row.chime,
     mood: (row.mood as Mood) ?? 'neutral',
+    boardName: row.board_name ?? 'My board',
   };
 }
 

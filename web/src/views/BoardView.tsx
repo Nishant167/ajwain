@@ -11,7 +11,7 @@ type ShellContext = { search: string };
 
 export function BoardView() {
   const { search } = useOutletContext<ShellContext>();
-  const { issues, loading, updateIssue, setActiveIssueId, subjects } = useData();
+  const { issues, loading, updateIssue, setActiveIssueId, subjects, settings } = useData();
   const navigate = useNavigate();
 
   const [subject, setSubject] = useState<Subject | 'all'>('all');
@@ -49,7 +49,7 @@ export function BoardView() {
   return (
     <>
       <header className="page-head">
-        <p className="eyebrow">Semester 2 / Board</p>
+        <p className="eyebrow">{settings.boardName} / Board</p>
         <h1 className="page-title">This week</h1>
         <p className="page-sub">
           {visible.length} issue{visible.length === 1 ? '' : 's'} planned for this week. Drag a card

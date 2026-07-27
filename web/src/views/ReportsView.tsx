@@ -11,7 +11,7 @@ const STATUS_COLOR: Record<Status, string> = {
 };
 
 export function ReportsView() {
-  const { summary, issues, loading, subjects } = useData();
+  const { summary, issues, loading, subjects, settings } = useData();
 
   const days = useMemo(() => {
     const map = new Map((summary?.byDay ?? []).map((d) => [d.date, d.minutes]));
@@ -41,7 +41,7 @@ export function ReportsView() {
   return (
     <>
       <header className="page-head">
-        <p className="eyebrow">Semester 2 / Reports</p>
+        <p className="eyebrow">{settings.boardName} / Reports</p>
         <h1 className="page-title">Reports</h1>
         <p className="page-sub">Everything here is built from focus blocks you actually finished.</p>
       </header>

@@ -10,7 +10,7 @@ type ShellContext = { search: string; onCreate: () => void };
 
 export function BacklogView() {
   const { search, onCreate } = useOutletContext<ShellContext>();
-  const { issues, loading, updateIssue, setActiveIssueId, subjects } = useData();
+  const { issues, loading, updateIssue, setActiveIssueId, subjects, settings } = useData();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
@@ -119,7 +119,7 @@ export function BacklogView() {
   return (
     <>
       <header className="page-head">
-        <p className="eyebrow">Semester 2 / Later</p>
+        <p className="eyebrow">{settings.boardName} / Later</p>
         <h1 className="page-title">Later</h1>
         <p className="page-sub">Everything on your plate, planned or not.</p>
       </header>

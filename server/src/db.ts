@@ -41,7 +41,8 @@ db.exec(`
     theme       TEXT    NOT NULL DEFAULT 'light',
     ambient     TEXT    NOT NULL DEFAULT 'off',
     chime       INTEGER NOT NULL DEFAULT 1,
-    mood        TEXT    NOT NULL DEFAULT 'neutral'
+    mood        TEXT    NOT NULL DEFAULT 'neutral',
+    board_name  TEXT    NOT NULL DEFAULT 'My board'
   );
 
   CREATE TABLE IF NOT EXISTS issues (
@@ -142,4 +143,7 @@ db.exec(`
 const settingsColumns = db.prepare('PRAGMA table_info(settings)').all() as { name: string }[];
 if (!settingsColumns.some((c) => c.name === 'mood')) {
   db.exec("ALTER TABLE settings ADD COLUMN mood TEXT NOT NULL DEFAULT 'neutral'");
+}
+if (!settingsColumns.some((c) => c.name === 'board_name')) {
+  db.exec("ALTER TABLE settings ADD COLUMN board_name TEXT NOT NULL DEFAULT 'My board'");
 }

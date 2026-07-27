@@ -60,6 +60,7 @@ export type Settings = {
   ambient: Ambient;
   chime: boolean;
   mood: Mood;
+  boardName: string;
 };
 
 export type User = { id: string; email: string; name: string };

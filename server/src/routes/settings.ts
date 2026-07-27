@@ -14,6 +14,7 @@ const patch = z.object({
   ambient: z.enum(['off', 'rain', 'brown', 'white']).optional(),
   chime: z.boolean().optional(),
   mood: z.enum(['neutral', 'calm', 'focused', 'bright', 'gentle']).optional(),
+  boardName: z.string().trim().min(1, 'Give your board a name.').max(40).optional(),
 });
 
 settingsRouter.get('/', (req: AuthedRequest, res) => {
@@ -29,9 +30,9 @@ settingsRouter.patch('/', (req: AuthedRequest, res) => {
   const next = { ...current, ...parsed.data };
 
   db.prepare(
-    `UPDATE settings SET focus_min = ?, break_min = ?, theme = ?, ambient = ?, chime = ?, mood = ?
+    `UPDATE settings SET focus_min = ?, break_min = ?, theme = ?, ambient = ?, chime = ?, mood = ?, board_name = ?
      WHERE user_id = ?`
-  ).run(next.focusMin, next.breakMin, next.theme, next.ambient, next.chime ? 1 : 0, next.mood, req.userId!);
+  ).run(next.focusMin, next.breakMin, next.theme, next.ambient, next.chime ? 1 : 0, next.mood, next.boardName, req.userId!);
 
   res.json({ settings: next });
 });
