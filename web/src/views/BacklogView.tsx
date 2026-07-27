@@ -6,10 +6,10 @@ import { useData } from '../context/DataContext';
 import { STATUSES, dueLabel, daysUntil, formatMinutes } from '../lib/format';
 import type { Issue, Status, Subject } from '../lib/types';
 
-type ShellContext = { search: string };
+type ShellContext = { search: string; onCreate: () => void };
 
 export function BacklogView() {
-  const { search } = useOutletContext<ShellContext>();
+  const { search, onCreate } = useOutletContext<ShellContext>();
   const { issues, loading, updateIssue, setActiveIssueId, subjects } = useData();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -138,6 +138,12 @@ export function BacklogView() {
             </option>
           ))}
         </select>
+
+        <span className="spacer" />
+
+        <button className="btn btn-primary" onClick={onCreate}>
+          New issue
+        </button>
       </div>
 
       <Section title="This week" list={thisWeek} inSprint />

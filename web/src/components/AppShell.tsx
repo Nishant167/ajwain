@@ -103,6 +103,8 @@ export function AppShell({
     .slice(0, 2)
     .toUpperCase();
 
+  const [searchOpen, setSearchOpen] = useState(false);
+
   return (
     <>
       <header className="topbar">
@@ -115,26 +117,41 @@ export function AppShell({
           ajwa-in
         </a>
 
-        <div className="topbar-search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <circle cx="11" cy="11" r="7" />
-            <path d="M20 20l-3.5-3.5" />
-          </svg>
-          <input
-            id="global-search"
-            className="input"
-            type="search"
-            value={search}
-            placeholder="Search issues"
-            onChange={(e) => onSearch(e.target.value)}
-          />
-        </div>
-
-        <button className="btn btn-primary" onClick={() => setCreating(true)}>
-          Create
-        </button>
-
         <span className="spacer" />
+
+        {searchOpen ? (
+          <div className="topbar-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
+            <input
+              id="global-search"
+              className="input"
+              type="search"
+              autoFocus
+              value={search}
+              placeholder="Search issues"
+              onChange={(e) => onSearch(e.target.value)}
+              onBlur={() => {
+                if (!search) setSearchOpen(false);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') {
+                  onSearch('');
+                  setSearchOpen(false);
+                }
+              }}
+            />
+          </div>
+        ) : (
+          <button className="icon-btn" aria-label="Search issues" onClick={() => setSearchOpen(true)}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
+          </button>
+        )}
 
         {running && (
           <button
@@ -219,7 +236,7 @@ export function AppShell({
         </nav>
 
         <main className="main">
-          <Outlet context={{ search }} />
+          <Outlet context={{ search, onCreate: () => setCreating(true) }} />
         </main>
       </div>
 

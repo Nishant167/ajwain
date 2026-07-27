@@ -231,8 +231,7 @@ a {
 
 .topbar-search {
   position: relative;
-  flex: 1;
-  max-width: 320px;
+  width: 240px;
 }
 
 .topbar-search svg {
@@ -1666,11 +1665,11 @@ a {
   .board {
     grid-template-columns: 1fr;
   }
+  .topbar-search {
+    width: 140px;
+  }
   .stat-grid {
     grid-template-columns: 1fr 1fr;
-  }
-  .topbar-search {
-    max-width: none;
   }
   .mobile-nav {
     position: fixed;
