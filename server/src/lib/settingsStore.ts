@@ -6,7 +6,10 @@ type SettingsRow = {
   theme: string;
   ambient: string;
   chime: number;
+  mood: string;
 };
+
+export type Mood = 'neutral' | 'calm' | 'focused' | 'bright' | 'gentle';
 
 export type SettingsShape = {
   focusMin: number;
@@ -14,6 +17,7 @@ export type SettingsShape = {
   theme: 'light' | 'dark';
   ambient: 'off' | 'rain' | 'brown' | 'white';
   chime: boolean;
+  mood: Mood;
 };
 
 function shape(row: SettingsRow): SettingsShape {
@@ -23,6 +27,7 @@ function shape(row: SettingsRow): SettingsShape {
     theme: row.theme as SettingsShape['theme'],
     ambient: row.ambient as SettingsShape['ambient'],
     chime: !!row.chime,
+    mood: (row.mood as Mood) ?? 'neutral',
   };
 }
 

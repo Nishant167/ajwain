@@ -4,7 +4,7 @@ import { Switch } from '../components/primitives';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import { SUBJECT_COLOR_PALETTE } from '../lib/format';
-import type { Ambient } from '../lib/types';
+import type { Ambient, Mood } from '../lib/types';
 
 function GroupsSettings() {
   const { subjects, createSubject, updateSubject, deleteSubject } = useData();
@@ -172,6 +172,42 @@ function DangerZone() {
   );
 }
 
+const MOODS: { id: Mood; label: string; blurb: string }[] = [
+  { id: 'neutral', label: 'Neutral', blurb: 'The everyday look.' },
+  { id: 'calm', label: 'Calm', blurb: 'Stressed today — quieter contrast, softer corners.' },
+  { id: 'focused', label: 'Focused', blurb: "Feeling productive — crisper, tighter, no-nonsense." },
+  { id: 'bright', label: 'Bright', blurb: 'Feeling good — warmer and a little more alive.' },
+  { id: 'gentle', label: 'Gentle', blurb: 'Low energy — soft, roomy, easy on tired eyes.' },
+];
+
+function MoodSettings() {
+  const { settings, saveSettings } = useData();
+
+  return (
+    <section className="panel" style={{ maxWidth: 620, marginTop: 18 }}>
+      <h3>Mood</h3>
+      <p className="setting-hint" style={{ marginTop: -8, marginBottom: 14 }}>
+        How are you feeling today? The whole app's palette shifts to match — same data, same
+        layout, different tone.
+      </p>
+      <div className="mood-grid">
+        {MOODS.map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            className={settings.mood === m.id ? 'mood-card active' : 'mood-card'}
+            onClick={() => void saveSettings({ mood: m.id })}
+          >
+            <span className="mood-card-swatch" data-mood-preview={m.id} />
+            <span className="mood-card-label">{m.label}</span>
+            <span className="mood-card-blurb">{m.blurb}</span>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function SettingsView() {
   const { user, signOut } = useAuth();
   const { settings, saveSettings } = useData();
@@ -276,6 +312,8 @@ export function SettingsView() {
           />
         </div>
       </section>
+
+      <MoodSettings />
 
       <GroupsSettings />
 

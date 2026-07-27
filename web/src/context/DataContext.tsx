@@ -57,6 +57,7 @@ const DEFAULT_SETTINGS: Settings = {
   theme: 'light',
   ambient: 'off',
   chime: true,
+  mood: 'neutral',
 };
 
 const DataContext = createContext<DataValue | null>(null);
@@ -125,6 +126,12 @@ export function DataProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.dataset.theme = settings.theme;
   }, [settings.theme]);
+
+  // Same idea for mood — a student picks how they're feeling and the whole
+  // app's palette/tone shifts to match, without touching layout or data.
+  useEffect(() => {
+    document.documentElement.dataset.mood = settings.mood;
+  }, [settings.mood]);
 
   const refreshSummary = useCallback(async () => {
     try {

@@ -51,12 +51,15 @@ export type IssueDraft = {
   subtasks?: { title: string; done?: boolean }[];
 };
 
+export type Mood = 'neutral' | 'calm' | 'focused' | 'bright' | 'gentle';
+
 export type Settings = {
   focusMin: number;
   breakMin: number;
   theme: 'light' | 'dark';
   ambient: Ambient;
   chime: boolean;
+  mood: Mood;
 };
 
 export type User = { id: string; email: string; name: string };

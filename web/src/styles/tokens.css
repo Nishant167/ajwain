@@ -66,6 +66,10 @@
   --rail-w: 240px;
   --topbar-h: 56px;
   --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* overridden per mood below; these are what "neutral" (no mood chosen) uses */
+  --heading-weight: 500;
+  --base-font-size: 14px;
 }
 
 :root[data-theme='dark'] {
@@ -103,4 +107,106 @@
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
   --shadow-raised: 0 2px 6px rgba(0, 0, 0, 0.4);
   --shadow-overlay: 0 12px 28px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/*
+  Mood themes — a student says how they're feeling right now (Settings) and
+  the palette, contrast, and geometry shift to match. Not a gimmick layer on
+  top: each one changes real tokens (accent, background warmth, border
+  contrast, corner radius, heading weight), the same tokens everything else
+  in the app already restyles from. Dark mode gets an accent-only version of
+  each — re-deriving every neutral for 4 moods x 2 themes wasn't worth the
+  weight this needed to stay maintainable.
+*/
+
+/* Calm — for a stressed day. Quieter contrast, rounder corners, lighter
+   headings: less visual demand, not less function. */
+:root[data-mood='calm'] {
+  --bg: #eef1e6;
+  --accent: #4a6b52;
+  --accent-hover: #3d5944;
+  --accent-soft: #e4e9db;
+  --ring-from: #9db98f;
+  --ring-to: #4a6b52;
+  --border: #dde2d0;
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 14px;
+  --heading-weight: 400;
+}
+:root[data-theme='dark'][data-mood='calm'] {
+  --accent: #7fae82;
+  --accent-hover: #93bd95;
+  --ring-from: #a6cfa2;
+  --ring-to: #7fae82;
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 14px;
+  --heading-weight: 400;
+}
+
+/* Focused — for a productive day. Crisper contrast, tighter corners, bolder
+   headings: precision over comfort. */
+:root[data-mood='focused'] {
+  --bg: #f3f4ee;
+  --accent: #1d4a2c;
+  --accent-hover: #163a22;
+  --border: #c6cbb0;
+  --border-strong: #9aa382;
+  --text: #14200f;
+  --radius-sm: 1px;
+  --radius: 2px;
+  --radius-lg: 6px;
+  --heading-weight: 700;
+}
+:root[data-theme='dark'][data-mood='focused'] {
+  --accent: #a3d184;
+  --border-strong: #5a6a4c;
+  --radius-sm: 1px;
+  --radius: 2px;
+  --radius-lg: 6px;
+  --heading-weight: 700;
+}
+
+/* Bright — for a happy day. Warmer and livelier without leaving the brand
+   green behind. */
+:root[data-mood='bright'] {
+  --bg: #f6f2e2;
+  --accent: #3f7a4a;
+  --accent-hover: #326339;
+  --accent-soft: #eaf1dc;
+  --ring-from: #b7dd8e;
+  --ring-to: #3f7a4a;
+  --warning: #c17f1f;
+  --heading-weight: 600;
+}
+:root[data-theme='dark'][data-mood='bright'] {
+  --accent: #a6d47e;
+  --ring-from: #cfe8a6;
+  --ring-to: #a6d47e;
+  --heading-weight: 600;
+}
+
+/* Gentle — for a low-energy or tired day. Soft contrast, generous corners,
+   slightly larger type: easy on tired eyes, nothing urgent-looking. */
+:root[data-mood='gentle'] {
+  --bg: #f2f2ea;
+  --text: #3a4638;
+  --text-muted: #5c6a52;
+  --accent: #5a7a5f;
+  --accent-hover: #4c6950;
+  --border: #e4e7da;
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 14px;
+  --heading-weight: 400;
+  --base-font-size: 15px;
+}
+:root[data-theme='dark'][data-mood='gentle'] {
+  --accent: #93bd8f;
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 14px;
+  --heading-weight: 400;
+  --base-font-size: 15px;
 }

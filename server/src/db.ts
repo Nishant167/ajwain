@@ -40,7 +40,8 @@ db.exec(`
     break_min   INTEGER NOT NULL DEFAULT 5,
     theme       TEXT    NOT NULL DEFAULT 'light',
     ambient     TEXT    NOT NULL DEFAULT 'off',
-    chime       INTEGER NOT NULL DEFAULT 1
+    chime       INTEGER NOT NULL DEFAULT 1,
+    mood        TEXT    NOT NULL DEFAULT 'neutral'
   );
 
   CREATE TABLE IF NOT EXISTS issues (
@@ -134,3 +135,11 @@ db.exec(`
     PRIMARY KEY (user_id, id)
   );
 `);
+
+// Column migration: databases created before `mood` existed on `settings`
+// won't have it — CREATE TABLE IF NOT EXISTS doesn't add columns to an
+// already-existing table, so add it explicitly if missing.
+const settingsColumns = db.prepare('PRAGMA table_info(settings)').all() as { name: string }[];
+if (!settingsColumns.some((c) => c.name === 'mood')) {
+  db.exec("ALTER TABLE settings ADD COLUMN mood TEXT NOT NULL DEFAULT 'neutral'");
+}

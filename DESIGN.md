@@ -43,6 +43,23 @@ holds information, round labels it.
 Shadows are quiet — a single soft 1–2px lift tinted with the ink color, not a stack of elevation
 levels. Borders do most of the work that shadows would otherwise carry.
 
+## Mood themes
+
+Settings has a mood picker — Neutral, Calm, Focused, Bright, Gentle — and picking one shifts the
+whole app's tone, not just an accent color. Same layout, same data, different palette and weight:
+
+- **Calm** (a stressed day) — quieter contrast, rounder corners, lighter headings
+- **Focused** (a productive day) — crisper contrast, tighter corners, bolder headings
+- **Bright** (a good day) — warmer and livelier, still the same brand green family
+- **Gentle** (low energy) — soft contrast, roomy corners, slightly larger type
+
+It's real tokens changing, not a filter over the page: accent, background warmth, border contrast,
+corner radius, and heading weight all shift per mood, applied via a `data-mood` attribute the same
+way `data-theme` already handles light/dark — see `[data-mood='...']` in `tokens.css`. Mood and
+theme compose independently (Calm + dark, Focused + light, etc.), though dark mode gets a lighter
+touch per mood — re-deriving every neutral for four moods times two themes wasn't worth the
+maintenance weight this needed to stay legible.
+
 ## Signature: the growth ring
 
 Every progress indicator in the app — the logged-time ring on an issue card, the countdown in

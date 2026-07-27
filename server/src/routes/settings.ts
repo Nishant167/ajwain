@@ -13,6 +13,7 @@ const patch = z.object({
   theme: z.enum(['light', 'dark']).optional(),
   ambient: z.enum(['off', 'rain', 'brown', 'white']).optional(),
   chime: z.boolean().optional(),
+  mood: z.enum(['neutral', 'calm', 'focused', 'bright', 'gentle']).optional(),
 });
 
 settingsRouter.get('/', (req: AuthedRequest, res) => {
@@ -28,9 +29,9 @@ settingsRouter.patch('/', (req: AuthedRequest, res) => {
   const next = { ...current, ...parsed.data };
 
   db.prepare(
-    `UPDATE settings SET focus_min = ?, break_min = ?, theme = ?, ambient = ?, chime = ?
+    `UPDATE settings SET focus_min = ?, break_min = ?, theme = ?, ambient = ?, chime = ?, mood = ?
      WHERE user_id = ?`
-  ).run(next.focusMin, next.breakMin, next.theme, next.ambient, next.chime ? 1 : 0, req.userId!);
+  ).run(next.focusMin, next.breakMin, next.theme, next.ambient, next.chime ? 1 : 0, next.mood, req.userId!);
 
   res.json({ settings: next });
 });

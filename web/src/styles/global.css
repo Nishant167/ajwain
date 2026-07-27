@@ -17,7 +17,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: var(--base-font-size);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -393,7 +393,7 @@ a {
 
 .page-title {
   font-size: 26px;
-  font-weight: 500;
+  font-weight: var(--heading-weight);
   letter-spacing: -0.005em;
   margin-top: 4px;
 }
@@ -1234,6 +1234,65 @@ a {
 .switch.on::after {
   transform: translateX(18px);
   background: #fff;
+}
+
+/* ---------- mood picker ---------- */
+
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.mood-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+  padding: 14px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.mood-card.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.mood-card-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+}
+
+.mood-card-swatch[data-mood-preview='neutral'] {
+  background: #245f3a;
+}
+.mood-card-swatch[data-mood-preview='calm'] {
+  background: #4a6b52;
+}
+.mood-card-swatch[data-mood-preview='focused'] {
+  background: #1d4a2c;
+}
+.mood-card-swatch[data-mood-preview='bright'] {
+  background: #3f7a4a;
+}
+.mood-card-swatch[data-mood-preview='gentle'] {
+  background: #5a7a5f;
+}
+
+.mood-card-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.mood-card-blurb {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
 }
 
 /* ---------- groups (subject) management ---------- */
