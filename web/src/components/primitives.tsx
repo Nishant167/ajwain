@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import type { IssueType, Priority, Subject } from '../lib/types';
 import { PRIORITIES, TYPES } from '../lib/format';
 import { useData } from '../context/DataContext';
@@ -81,6 +82,16 @@ export function ProgressRing({
   const clamped = Math.max(0, Math.min(1, progress));
   const gradientId = `growth-ring-${size}-${stroke}`;
 
+  // Grows in from empty on first mount, like a real ring forming, rather
+  // than just appearing pre-filled. Subsequent value changes (e.g. a Focus
+  // countdown ticking down) animate on their own via the CSS transition.
+  const [grown, setGrown] = useState(false);
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setGrown(true));
+    return () => cancelAnimationFrame(raf);
+  }, []);
+  const displayed = grown ? clamped : 0;
+
   return (
     <div className="ring-wrap" style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
@@ -127,7 +138,7 @@ export function ProgressRing({
           strokeWidth={stroke}
           stroke={`url(#${gradientId})`}
           strokeDasharray={circumference}
-          strokeDashoffset={circumference * (1 - clamped)}
+          strokeDashoffset={circumference * (1 - displayed)}
         />
       </svg>
       {children && <div className="ring-center">{children}</div>}

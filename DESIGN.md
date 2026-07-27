@@ -70,6 +70,15 @@ same way `data-theme` handles light/dark (see `[data-mood='...']` in `tokens.css
 compose independently (Calm + dark, Focused + light, etc.); dark mode gets its own full palette
 per mood now, not just an accent swap, so switching moods reads as a real change in either theme.
 
+## Restraint at rest, energy on interaction
+
+An earlier pass toward "clean and quiet" flattened shadows and motion everywhere, evenly — which
+reads as *lifeless*, not calm. Those aren't the same thing. The fix isn't to add noise back
+everywhere; it's to be quiet where nothing is happening and genuinely responsive where something
+is: cards lift and gain real shadow on hover, the primary button has actual tactile press feedback
+instead of just a color change, and the growth ring visibly grows in from empty on load rather than
+appearing pre-filled. The resting state of the app should feel calm; touching it should feel alive.
+
 ## Signature: the growth ring
 
 Every progress indicator in the app — the logged-time ring on an issue card, the countdown in

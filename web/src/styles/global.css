@@ -115,12 +115,21 @@ a {
 .btn-primary {
   background: var(--accent);
   color: var(--accent-ink);
-  font-weight: 500;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  transition: background 0.1s var(--ease), transform 0.12s var(--ease), box-shadow 0.12s var(--ease);
 }
 
 .btn-primary:hover {
   background: var(--accent-hover);
   color: var(--accent-ink);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 
 /* Default button: neutral subtle fill, no border */
@@ -527,6 +536,7 @@ a {
 .issue-card:hover {
   box-shadow: var(--shadow-raised);
   border-color: var(--border-strong);
+  transform: translateY(-2px);
 }
 
 .issue-card.dragging {
@@ -1111,8 +1121,9 @@ a {
 .stat-value {
   font-family: var(--font-mono);
   font-size: 24px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.03em;
+  color: var(--text);
 }
 
 .report-grid {
@@ -1434,9 +1445,10 @@ a {
 
 .score-value {
   font-family: var(--font-mono);
-  font-size: 28px;
-  font-weight: 500;
+  font-size: 34px;
+  font-weight: 600;
   letter-spacing: -0.03em;
+  color: var(--accent);
 }
 
 .score-trend {
