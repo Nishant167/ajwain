@@ -17,7 +17,7 @@ export function BacklogView() {
   const [subject, setSubject] = useState<Subject | 'all'>(searchParams.get('group') ?? 'all');
   const [openId, setOpenId] = useState<string | null>(null);
 
-  const { sprint, backlog } = useMemo(() => {
+  const { thisWeek, later } = useMemo(() => {
     const q = search.trim().toLowerCase();
     const pass = (i: Issue) => {
       if (subject !== 'all' && i.subject !== subject) return false;
@@ -25,14 +25,14 @@ export function BacklogView() {
       return true;
     };
     return {
-      sprint: issues.filter((i) => i.inSprint && pass(i)),
-      backlog: issues.filter((i) => !i.inSprint && pass(i)),
+      thisWeek: issues.filter((i) => i.inSprint && pass(i)),
+      later: issues.filter((i) => !i.inSprint && pass(i)),
     };
   }, [issues, search, subject]);
 
   const openIssue = issues.find((i) => i.id === openId) ?? null;
 
-  if (loading) return <p className="center-note">Loading your backlog…</p>;
+  if (loading) return <p className="center-note">Loading…</p>;
 
   function Section({
     title,
@@ -47,10 +47,10 @@ export function BacklogView() {
     const logged = list.reduce((sum, i) => sum + i.loggedMinutes, 0);
 
     return (
-      <section className="sprint">
-        <header className="sprint-head">
-          <h2 className="sprint-title">{title}</h2>
-          <span className="sprint-meta mono">
+      <section className="week-section">
+        <header className="week-section-head">
+          <h2 className="week-section-title">{title}</h2>
+          <span className="week-section-meta mono">
             {list.length} issues · {hours}h estimated · {formatMinutes(logged)} logged
           </span>
         </header>
@@ -58,8 +58,8 @@ export function BacklogView() {
         {list.length === 0 ? (
           <p className="rows-empty">
             {inSprint
-              ? 'Nothing planned for this week yet. Move something up from the backlog.'
-              : 'Backlog is empty. Anything you create with "Add to this week" unchecked lands here.'}
+              ? 'Nothing planned for this week yet. Move something up from Later.'
+              : 'Later is empty. Anything you create with "Add to this week" unchecked lands here.'}
           </p>
         ) : (
           list.map((issue) => {
@@ -105,7 +105,7 @@ export function BacklogView() {
                     className="btn btn-secondary"
                     onClick={() => void updateIssue(issue.id, { inSprint: !issue.inSprint })}
                   >
-                    {inSprint ? 'To backlog' : 'To this week'}
+                    {inSprint ? 'To Later' : 'To this week'}
                   </button>
                 </div>
               </div>
@@ -119,8 +119,8 @@ export function BacklogView() {
   return (
     <>
       <header className="page-head">
-        <p className="eyebrow">Semester 2 / Backlog</p>
-        <h1 className="page-title">Backlog</h1>
+        <p className="eyebrow">Semester 2 / Later</p>
+        <h1 className="page-title">Later</h1>
         <p className="page-sub">Everything on your plate, planned or not.</p>
       </header>
 
@@ -140,8 +140,8 @@ export function BacklogView() {
         </select>
       </div>
 
-      <Section title="This week" list={sprint} inSprint />
-      <Section title="Backlog" list={backlog} inSprint={false} />
+      <Section title="This week" list={thisWeek} inSprint />
+      <Section title="Later" list={later} inSprint={false} />
 
       {openIssue && (
         <IssueDialog

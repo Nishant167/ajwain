@@ -58,8 +58,10 @@ export function PriorityIcon({ priority }: { priority: Priority }) {
 }
 
 /**
- * The app's signature element. On a card it shows logged time against the
- * estimate; in the Focus view the same ring scales up to become the timer.
+ * The app's signature element, styled as a growth ring — a tree's
+ * cross-section, where each ring is a season of growth — rather than a flat
+ * SaaS progress bar. Used small on issue cards (time logged vs. estimate)
+ * and large in Focus view (the session timer) and the productivity score.
  */
 export function ProgressRing({
   size,
@@ -77,10 +79,28 @@ export function ProgressRing({
   const radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
   const clamped = Math.max(0, Math.min(1, progress));
+  const gradientId = `growth-ring-${size}-${stroke}`;
 
   return (
     <div className="ring-wrap" style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+        <defs>
+          <linearGradient id={gradientId} x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="var(--ring-from)" />
+            <stop offset="100%" stopColor="var(--ring-to)" />
+          </linearGradient>
+        </defs>
+        {/* faint inner growth rings — purely a cross-section texture */}
+        {[0.72, 0.86].map((f) => (
+          <circle
+            key={f}
+            className="ring-growth-line"
+            cx={size / 2}
+            cy={size / 2}
+            r={radius * f}
+            strokeWidth={1}
+          />
+        ))}
         <circle
           className="ring-track"
           cx={size / 2}
@@ -105,6 +125,7 @@ export function ProgressRing({
           cy={size / 2}
           r={radius}
           strokeWidth={stroke}
+          stroke={`url(#${gradientId})`}
           strokeDasharray={circumference}
           strokeDashoffset={circumference * (1 - clamped)}
         />

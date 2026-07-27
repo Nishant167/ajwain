@@ -52,7 +52,7 @@ export function BoardView() {
         <p className="eyebrow">Semester 2 / Board</p>
         <h1 className="page-title">This week</h1>
         <p className="page-sub">
-          {visible.length} issue{visible.length === 1 ? '' : 's'} in the current sprint. Drag a card
+          {visible.length} issue{visible.length === 1 ? '' : 's'} planned for this week. Drag a card
           to change its status.
         </p>
       </header>

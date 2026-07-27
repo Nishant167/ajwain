@@ -1,11 +1,9 @@
 # ajwa-in
 
 A study tracker with an issue-tracker spine. Plan what you need to study, then log the hours you
-actually put in — and let the two numbers argue with each other.
-
-ajwa-in borrows its structure from tools like Jira (issues with keys, a sprint board, a backlog,
-estimates, work logging) but drops the corporate surface for something calmer, because the people
-using it are already stressed.
+actually put in — and let the two numbers argue with each other. A board, a plan for later,
+estimates, work logging — without the corporate SaaS surface, because the people using it are
+already stressed.
 
 ---
 
@@ -49,7 +47,7 @@ ajwa-in/
     └── src/
         ├── context/         Auth · Data · Timer · Toast providers
         ├── components/      Shell, issue card, dialogs, primitives
-        ├── views/           Board · Backlog · Focus · Reports · Settings · Auth
+        ├── views/           Board · Later · Focus · Reports · Settings · Auth
         ├── hooks/           useAudio (Web Audio synthesis)
         ├── lib/             Typed API client, shared types, formatters
         └── styles/          Design tokens and global stylesheet
@@ -137,8 +135,8 @@ person to read rather than a stack trace.
 
 - Logging work against a `todo` issue moves it to `In progress`.
 - Marking an issue `done` closes all of its steps; ticking the last step completes the issue.
-- Changing an issue's subject re-keys it (`MATH-3` becomes `HIST-2`), the same way moving a Jira
-  issue between projects re-keys it.
+- Changing an issue's subject re-keys it (`MATH-3` becomes `HIST-2`) — the key always reflects
+  the group it's currently in.
 - Resetting a focus block mid-session still logs whole minutes already spent — an interrupted block
   shouldn't erase the work.
 
@@ -146,29 +144,33 @@ person to read rather than a stack trace.
 
 ## Design
 
-The interface is built on the [Atlassian Design System](https://atlassian.design) (ADS) — the same
-The single brand accent is drawn from the ajwa-in logo (deep forest `#0F3122` and olive `#6E7A2E`),
-so the app carries the identity while keeping ADS structure underneath.
-foundation as Jira and Confluence — so it reads as a professional, familiar work tool rather than a
-bespoke one. Colours are mapped to ADS design tokens by meaning, not picked by eye.
+The interface is its own visual identity, built around the mark ajwa-in already had — a seedling
+breaking a bound page — rather than a shared corporate design system. Headings run in
+[Fraunces](https://fonts.google.com/specimen/Fraunces), a serif with a slightly organic axis; body
+and UI text is [IBM Plex Sans](https://fonts.google.com/specimen/IBM+Plex+Sans); issue keys, times
+and other logged data are set in [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono)
+specifically because that data was measured, not written. Structure leans square — a card is a
+logged entry — while tags and chips are fully round, like a stamp on that entry.
 
-| Token    | ADS value                                                                     |
-| -------- | ----------------------------------------------------------------------------- |
-| Text     | `#172B4D` ink, `#44546F` subtle, `#626F86` subtlest                            |
-| Surfaces | `#F7F8F9` app / `#FFFFFF` cards / `#F1F2F4` sunken; dark `#1D2125` / `#22272B`  |
-| Border   | `#DFE1E6` light, `#2C333A` dark                                                |
-| Brand    | `#245F3A` forest green (`#93C15C` in dark) from the logo, on every active state |
-| Subjects | Purple, teal, plum and seed-brown dots — kept clear of the green brand         |
-| Geometry | 3px control radius, ADS elevation shadows, the in-product system font stack    |
+| Token    | Value                                                                          |
+| -------- | ------------------------------------------------------------------------------- |
+| Text     | `#1E2A1C` ink, `#4B5A41` muted, `#6B7A5E` dim                                    |
+| Surfaces | `#F1F3EA` app (warm sage paper) / `#FFFEFB` cards; dark `#161C14` / `#1D2419`     |
+| Border   | `#D7DCC6` light, `#2D3627` dark                                                  |
+| Brand    | `#245F3A` forest green (`#8FC46F` in dark) from the logo, on every active state  |
+| Subjects | Violet, deep teal, plum and seed-brown — kept clear of the green brand          |
+| Geometry | 2–4px control radius (square, ledger-like), fully round chips and tags          |
 
-`src/styles/tokens.css` is the single source of truth: every semantic variable maps to an ADS
-foundation, and both light and dark themes come from the same token names. Swapping the mapping there
-re-themes the whole app.
+`src/styles/tokens.css` is the single source of truth — every semantic variable is defined once,
+and both light and dark themes come from the same names. See [`DESIGN.md`](./DESIGN.md) for the
+full rationale.
 
-**The work-log ring** is the one custom flourish. Every issue card carries a thin arc showing logged
-time against its estimate; the same component scales to 232px in the Focus view and becomes the
-timer itself — the thing you plan with and the thing you work with are literally one object at two
-sizes.
+**The growth ring** is the signature element. Every issue card carries a thin ring showing logged
+time against its estimate, drawn like a tree's cross-section — a soft light-to-dark green gradient
+over faint concentric growth lines — rather than a flat progress bar; the same component scales to
+232px in the Focus view and becomes the timer itself, and again for the productivity score, so the
+thing you plan with, the thing you work with, and the thing that shows you how it's going are
+literally one object at different sizes.
 
 Accessibility basics are in place: visible focus rings, labelled controls, `aria-pressed` on
 toggles, keyboard-openable cards, and `prefers-reduced-motion` respected.

@@ -178,7 +178,7 @@ export function AppShell({
             {ICONS.board} Board <span className="rail-count mono">{sprintCount}</span>
           </NavLink>
           <NavLink className="rail-link" to="/backlog">
-            {ICONS.backlog} Backlog <span className="rail-count mono">{backlogCount}</span>
+            {ICONS.backlog} Later <span className="rail-count mono">{backlogCount}</span>
           </NavLink>
           <NavLink className="rail-link" to="/reports">
             {ICONS.reports} Reports
@@ -218,7 +218,7 @@ export function AppShell({
       <nav className="mobile-nav">
         <NavLink to="/dashboard">{ICONS.dashboard} Home</NavLink>
         <NavLink to="/board">{ICONS.board} Board</NavLink>
-        <NavLink to="/backlog">{ICONS.backlog} Backlog</NavLink>
+        <NavLink to="/backlog">{ICONS.backlog} Later</NavLink>
         <NavLink to="/review">
           {ICONS.review} Review{dueCount > 0 ? ` (${dueCount})` : ''}
         </NavLink>

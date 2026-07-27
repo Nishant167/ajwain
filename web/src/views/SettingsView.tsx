@@ -42,8 +42,8 @@ function GroupsSettings() {
     <section className="panel" style={{ maxWidth: 620, marginTop: 18 }}>
       <h3>Groups</h3>
       <p className="setting-hint" style={{ marginTop: -8, marginBottom: 14 }}>
-        Every issue belongs to a group — this app's version of a Jira project. Add as many as
-        you like, in place of the old fixed list.
+        Every issue belongs to a group — a subject, a class, whatever you're organizing around.
+        Add as many as you like, rename or recolor them anytime.
       </p>
 
       {subjects.map((s) => (

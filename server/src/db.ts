@@ -118,11 +118,11 @@ db.exec(`
     PRIMARY KEY (user_id, subject)
   );
 
-  -- User-defined groups (Jira calls these "projects"). Every issue belongs to
-  -- one. Unlike the old hardcoded list, people can rename, recolor, reorder,
-  -- add and retire their own. "id" is a slug that only needs to be unique
-  -- within a user's own rows, not globally, so it doubles as the value stored
-  -- on issues.subject.
+  -- User-defined groups. Every issue belongs to one. Unlike the old
+  -- hardcoded list, people can rename, recolor, reorder, add and retire
+  -- their own. "id" is a slug that only needs to be unique within a user's
+  -- own rows, not globally, so it doubles as the value stored on
+  -- issues.subject.
   CREATE TABLE IF NOT EXISTS subjects (
     id          TEXT NOT NULL,
     user_id     TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,

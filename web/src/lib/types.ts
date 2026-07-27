@@ -1,7 +1,7 @@
-// A "subject" is a user-defined group of issues — ajwa-in's equivalent of a
-// Jira project. Unlike the fixed four-item list this app started with,
-// people can add, rename, recolor and remove their own, so this is just the
-// group's id (a slug) rather than a closed set of literal values.
+// A "subject" is a user-defined group of issues. Unlike the fixed four-item
+// list this app started with, people can add, rename, recolor and remove
+// their own, so this is just the group's id (a slug) rather than a closed
+// set of literal values.
 export type Subject = string;
 
 export type SubjectGroup = {

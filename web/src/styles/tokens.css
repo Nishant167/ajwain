@@ -1,52 +1,67 @@
 /*
-  ajwa-in design tokens — Atlassian Design System foundations, greened to the
-  ajwa-in logo (deep forest #0F3122 + olive #6E7A2E, seed-tan for accents).
-  Neutrals, elevation, spacing and typography follow ADS; the single brand accent
-  is green. Semantic variable names are kept so components restyle from here.
+  ajwa-in design tokens.
+
+  Direction: a botanical field notebook, not a SaaS dashboard. The existing
+  mark (a seedling breaking a bound page) is the actual brief here, so the
+  palette is warm sage paper and deep forest ink rather than cool corporate
+  neutrals, headings run in a serif with a slightly organic axis (Fraunces)
+  instead of system-ui, and the one signature flourish — the progress ring
+  used for focus sessions and the productivity score — is drawn like a
+  cross-section growth ring rather than a flat SaaS progress bar. Structure
+  leans square (a logged entry, not a floating card); tags and chips lean
+  fully round (a stamped label on that entry). See /DESIGN.md for the full
+  rationale.
 */
 
 :root {
-  --bg: #f7f8f9;
-  --surface: #ffffff;
-  --surface-sunken: #f1f2f4;
-  --surface-hover: #f1f2f4;
+  --bg: #f1f3ea;
+  --surface: #fffefb;
+  --surface-sunken: #eaede1;
+  --surface-hover: #e3e7d6;
 
-  --border: #dfe1e6;
-  --border-strong: #b3b9c4;
+  --border: #d7dcc6;
+  --border-strong: #a9b096;
 
-  --text: #172b4d;
-  --text-muted: #44546f;
-  --text-dim: #626f86;
+  --text: #1e2a1c;
+  --text-muted: #4b5a41;
+  --text-dim: #6b7a5e;
 
-  /* brand — ajwa-in forest green */
+  /* brand — the mark's forest green */
   --accent: #245f3a;
   --accent-hover: #1b4a2d;
-  --accent-soft: #e7efe9;
+  --accent-soft: #e3eee0;
   --accent-ring: rgba(36, 95, 58, 0.3);
   --accent-ink: #ffffff;
 
-  --danger: #c9372c;
-  --danger-soft: #ffeceb;
-  --positive: #5f7a2e;       /* olive — the logo's check colour, for done/progress */
-  --warning: #a54800;
+  /* growth ring — the two stops the signature ring gradient is drawn between */
+  --ring-from: #7fae63;
+  --ring-to: #1b4a2d;
 
-  /* subjects — kept clear of the green brand; literature echoes the seed tan */
-  --subject-math: #5e4db2;        /* purple */
-  --subject-science: #1d7088;     /* teal */
-  --subject-history: #9e4770;     /* plum */
-  --subject-literature: #97643c;  /* seed brown */
+  --danger: #b3452f;
+  --danger-soft: #f7e9e3;
+  --positive: #5f7a2e;    /* olive — the mark's leaf colour, for done/progress */
+  --warning: #a6762a;
 
-  --shadow-card: 0 1px 1px rgba(9, 30, 66, 0.25), 0 0 1px rgba(9, 30, 66, 0.31);
-  --shadow-raised: 0 1px 1px rgba(9, 30, 66, 0.25), 0 0 1px rgba(9, 30, 66, 0.31);
-  --shadow-overlay: 0 8px 12px rgba(9, 30, 66, 0.15), 0 0 1px rgba(9, 30, 66, 0.31);
+  /* subjects — kept clear of the brand green */
+  --subject-math: #5b4a9e;        /* violet */
+  --subject-science: #1c6e7f;     /* deep teal */
+  --subject-history: #8f4468;     /* plum */
+  --subject-literature: #8a5a34;  /* seed brown */
 
-  --radius-sm: 3px;
-  --radius: 6px;
-  --radius-lg: 8px;
+  --shadow-card: 0 1px 2px rgba(30, 42, 28, 0.08);
+  --shadow-raised: 0 2px 6px rgba(30, 42, 28, 0.12);
+  --shadow-overlay: 0 12px 28px rgba(30, 42, 28, 0.18), 0 2px 8px rgba(30, 42, 28, 0.1);
 
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+  /* square for structure (a logged entry), fully round for labels (a stamp on it) */
+  --radius-sm: 2px;
+  --radius: 4px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+
+  --font-display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
     Arial, sans-serif;
-  --font-mono: var(--font-sans);
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --rail-w: 240px;
   --topbar-h: 56px;
@@ -54,35 +69,38 @@
 }
 
 :root[data-theme='dark'] {
-  --bg: #1d2125;
-  --surface: #22272b;
-  --surface-sunken: #161a1d;
-  --surface-hover: #282e33;
+  --bg: #161c14;
+  --surface: #1d2419;
+  --surface-sunken: #131810;
+  --surface-hover: #252d20;
 
-  --border: #2c333a;
-  --border-strong: #454f59;
+  --border: #2d3627;
+  --border-strong: #47523c;
 
-  --text: #c7d1db;
-  --text-muted: #9fadbc;
-  --text-dim: #8590a2;
+  --text: #dbe4d2;
+  --text-muted: #a4b096;
+  --text-dim: #7e8c70;
 
-  --accent: #93c15c;         /* leaf green for dark surfaces */
-  --accent-hover: #a6d070;
-  --accent-soft: rgba(147, 193, 92, 0.16);
-  --accent-ring: rgba(147, 193, 92, 0.4);
-  --accent-ink: #16260c;
+  --accent: #8fc46f;         /* leaf green for dark surfaces */
+  --accent-hover: #a3d184;
+  --accent-soft: rgba(143, 196, 111, 0.16);
+  --accent-ring: rgba(143, 196, 111, 0.4);
+  --accent-ink: #14210e;
 
-  --danger: #f87168;
-  --danger-soft: rgba(248, 113, 104, 0.1);
-  --positive: #93c15c;
-  --warning: #f5cd47;
+  --ring-from: #b8dd9e;
+  --ring-to: #8fc46f;
 
-  --subject-math: #9f8fef;
-  --subject-science: #6cc3e0;
-  --subject-history: #d99ac0;
-  --subject-literature: #c39e79;  /* seed tan */
+  --danger: #e08469;
+  --danger-soft: rgba(224, 132, 105, 0.12);
+  --positive: #8fc46f;
+  --warning: #d9a94a;
 
-  --shadow-card: 0 1px 1px rgba(3, 4, 4, 0.5), 0 0 1px rgba(3, 4, 4, 0.6);
-  --shadow-raised: 0 1px 1px rgba(3, 4, 4, 0.5), 0 0 1px rgba(3, 4, 4, 0.6);
-  --shadow-overlay: 0 8px 12px rgba(3, 4, 4, 0.56), 0 0 1px rgba(3, 4, 4, 0.6);
+  --subject-math: #a897e0;
+  --subject-science: #6bbfce;
+  --subject-history: #d494b3;
+  --subject-literature: #c7996b;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-raised: 0 2px 6px rgba(0, 0, 0, 0.4);
+  --shadow-overlay: 0 12px 28px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);
 }

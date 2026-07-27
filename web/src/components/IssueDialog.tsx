@@ -210,12 +210,12 @@ export function IssueDialog({
               </div>
 
               <div className="detail-row">
-                <span className="detail-label">Sprint</span>
+                <span className="detail-label">Schedule</span>
                 <button
                   className="btn btn-secondary"
                   onClick={() => void updateIssue(issue.id, { inSprint: !issue.inSprint })}
                 >
-                  {issue.inSprint ? 'Move to backlog' : 'Add to this week'}
+                  {issue.inSprint ? 'Move to Later' : 'Add to this week'}
                 </button>
               </div>
             </div>

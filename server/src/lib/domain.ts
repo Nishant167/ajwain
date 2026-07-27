@@ -126,7 +126,7 @@ export function updateSubject(
   return shapeSubject(getSubject(userId, id)!);
 }
 
-/** Groups still holding issues can't be deleted, mirroring how Jira protects non-empty projects. */
+/** Groups still holding issues can't be deleted, so nothing orphans silently. */
 export function subjectInUse(userId: string, id: string): boolean {
   const row = db
     .prepare('SELECT 1 FROM issues WHERE user_id = ? AND subject = ? LIMIT 1')

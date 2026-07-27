@@ -120,7 +120,7 @@ export function DashboardView() {
           {insightsLoading || !briefing ? (
             <p className="empty-note">Ranking your board…</p>
           ) : briefing.priorities.length === 0 ? (
-            <p className="empty-note">Nothing queued for today. Pull something from the backlog.</p>
+            <p className="empty-note">Nothing queued for today. Pull something up from Later.</p>
           ) : (
             briefing.priorities.map((p) => {
               const group = getSubject(p.subject);
