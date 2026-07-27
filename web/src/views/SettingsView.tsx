@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useOutletContext } from 'react-router-dom';
 import { Switch } from '../components/primitives';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import { SUBJECT_COLOR_PALETTE } from '../lib/format';
 import type { Ambient, Mood } from '../lib/types';
+
+type ShellContext = { onStartTour: () => void };
 
 function GroupsSettings() {
   const { subjects, createSubject, updateSubject, deleteSubject } = useData();
@@ -211,6 +213,7 @@ function MoodSettings() {
 export function SettingsView() {
   const { user, signOut } = useAuth();
   const { settings, saveSettings } = useData();
+  const { onStartTour } = useOutletContext<ShellContext>();
 
   return (
     <>
@@ -230,6 +233,16 @@ export function SettingsView() {
           </div>
           <button className="btn btn-secondary" onClick={signOut}>
             Sign out
+          </button>
+        </div>
+
+        <div className="setting">
+          <div>
+            <div className="setting-label">Quick tour</div>
+            <div className="setting-hint">A guided walk through Board, Later, Focus and Review.</div>
+          </div>
+          <button className="btn btn-secondary" onClick={onStartTour}>
+            Take the tour
           </button>
         </div>
 

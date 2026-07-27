@@ -2,13 +2,6 @@ import { useState } from 'react';
 import { useData } from '../context/DataContext';
 import { SUBJECT_COLOR_PALETTE } from '../lib/format';
 
-const TOUR = [
-  { name: 'Board', blurb: "This week's work. Drag a card between columns as you make progress." },
-  { name: 'Later', blurb: "Everything not scheduled yet. Move it up when you're ready for it." },
-  { name: 'Focus', blurb: 'A timer that logs real minutes against whatever you\u2019re working on.' },
-  { name: 'Review', blurb: 'Once you mark something mastered, it resurfaces right before you\u2019d forget it.' },
-];
-
 export function OnboardingFlow({ onFinish }: { onFinish: () => void }) {
   const { createSubject } = useData();
   const [step, setStep] = useState(0);
@@ -32,14 +25,17 @@ export function OnboardingFlow({ onFinish }: { onFinish: () => void }) {
     setError('');
     const created = await createSubject({ name: name.trim(), keyPrefix: keyPrefix.trim(), color });
     setSaving(false);
-    if (created) setStep(2);
+    // The real spotlight tour (TourGuide) covers Board/Later/Focus/Review
+    // right after this, over the actual nav — no need to describe them
+    // again here first.
+    if (created) onFinish();
   }
 
   return (
     <div className="backdrop">
       <div className="dialog narrow onboarding-dialog" role="dialog" aria-modal="true" aria-label="Get started">
         <div className="onboarding-dots">
-          {[0, 1, 2].map((i) => (
+          {[0, 1].map((i) => (
             <span key={i} className={i === step ? 'onboarding-dot active' : 'onboarding-dot'} />
           ))}
         </div>
@@ -120,29 +116,7 @@ export function OnboardingFlow({ onFinish }: { onFinish: () => void }) {
                 Back
               </button>
               <button className="btn btn-primary" onClick={() => void createFirstGroup()} disabled={saving}>
-                {saving ? 'Creating…' : 'Create group'}
-              </button>
-            </div>
-          </>
-        )}
-
-        {step === 2 && (
-          <>
-            <h2 className="dialog-title">Here's the layout</h2>
-            <div className="onboarding-tour">
-              {TOUR.map((t) => (
-                <div className="onboarding-tour-row" key={t.name}>
-                  <span className="onboarding-tour-name">{t.name}</span>
-                  <span className="onboarding-tour-blurb">{t.blurb}</span>
-                </div>
-              ))}
-            </div>
-            <div className="dialog-actions">
-              <button className="btn btn-secondary" onClick={() => setStep(1)}>
-                Back
-              </button>
-              <button className="btn btn-primary" onClick={onFinish}>
-                Start using ajwa-in
+                {saving ? 'Creating…' : 'Create group \u2192 start tour'}
               </button>
             </div>
           </>

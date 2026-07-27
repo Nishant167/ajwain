@@ -43,6 +43,14 @@ holds information, round labels it.
 Shadows are quiet — a single soft 1–2px lift tinted with the ink color, not a stack of elevation
 levels. Borders do most of the work that shadows would otherwise carry.
 
+## Guided tour
+
+After creating their first group, a first-time user gets a real spotlight tour — not a static
+slideshow describing features, but an actual overlay that highlights the real nav elements (Home,
+Board, Later, Focus, Review) wherever they're actually rendered (the desktop rail or the mobile
+bottom nav, whichever the viewport is showing), with Next/Back/Skip. It's re-triggerable anytime
+from Settings > "Take the tour."
+
 ## Mood themes
 
 Settings has a mood picker — Neutral, Calm, Focused, Bright, Gentle — and picking one shifts the

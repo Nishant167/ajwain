@@ -6,6 +6,7 @@ import { useTimer } from '../context/TimerContext';
 import { formatClock } from '../lib/format';
 import { CreateIssueDialog } from './CreateIssueDialog';
 import { OnboardingFlow } from './OnboardingFlow';
+import { TourGuide } from './TourGuide';
 import { ZenMode } from './ZenMode';
 
 const ICONS = {
@@ -69,6 +70,7 @@ export function AppShell({
   const navigate = useNavigate();
   const [creating, setCreating] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState<boolean | null>(null);
+  const [showTour, setShowTour] = useState(false);
 
   useEffect(() => {
     if (!loading && showOnboarding === null) {
@@ -196,13 +198,13 @@ export function AppShell({
           </div>
 
           <p className="eyebrow rail-group">Planning</p>
-          <NavLink className="rail-link" to="/dashboard">
+          <NavLink className="rail-link" to="/dashboard" data-tour="dashboard">
             {ICONS.dashboard} Dashboard
           </NavLink>
-          <NavLink className="rail-link" to="/board">
+          <NavLink className="rail-link" to="/board" data-tour="board">
             {ICONS.board} Board <span className="rail-count mono">{sprintCount}</span>
           </NavLink>
-          <NavLink className="rail-link" to="/backlog">
+          <NavLink className="rail-link" to="/backlog" data-tour="backlog">
             {ICONS.backlog} Later <span className="rail-count mono">{backlogCount}</span>
           </NavLink>
           <NavLink className="rail-link" to="/reports">
@@ -210,7 +212,7 @@ export function AppShell({
           </NavLink>
 
           <p className="eyebrow rail-group">Work</p>
-          <NavLink className="rail-link" to="/review">
+          <NavLink className="rail-link" to="/review" data-tour="review">
             {ICONS.review} Review{' '}
             {dueCount > 0 && (
               <span
@@ -227,7 +229,7 @@ export function AppShell({
               </span>
             )}
           </NavLink>
-          <NavLink className="rail-link" to="/focus">
+          <NavLink className="rail-link" to="/focus" data-tour="focus">
             {ICONS.focus} Focus
           </NavLink>
           <NavLink className="rail-link" to="/settings">
@@ -236,23 +238,31 @@ export function AppShell({
         </nav>
 
         <main className="main">
-          <Outlet context={{ search, onCreate: () => setCreating(true) }} />
+          <Outlet context={{ search, onCreate: () => setCreating(true), onStartTour: () => setShowTour(true) }} />
         </main>
       </div>
 
       <nav className="mobile-nav">
-        <NavLink to="/dashboard">{ICONS.dashboard} Home</NavLink>
-        <NavLink to="/board">{ICONS.board} Board</NavLink>
-        <NavLink to="/backlog">{ICONS.backlog} Later</NavLink>
-        <NavLink to="/review">
+        <NavLink to="/dashboard" data-tour="dashboard">{ICONS.dashboard} Home</NavLink>
+        <NavLink to="/board" data-tour="board">{ICONS.board} Board</NavLink>
+        <NavLink to="/backlog" data-tour="backlog">{ICONS.backlog} Later</NavLink>
+        <NavLink to="/review" data-tour="review">
           {ICONS.review} Review{dueCount > 0 ? ` (${dueCount})` : ''}
         </NavLink>
-        <NavLink to="/focus">{ICONS.focus} Focus</NavLink>
+        <NavLink to="/focus" data-tour="focus">{ICONS.focus} Focus</NavLink>
       </nav>
 
       {creating && <CreateIssueDialog onClose={() => setCreating(false)} />}
       {zen && <ZenMode />}
-      {showOnboarding && <OnboardingFlow onFinish={() => setShowOnboarding(false)} />}
+      {showOnboarding && (
+        <OnboardingFlow
+          onFinish={() => {
+            setShowOnboarding(false);
+            setShowTour(true);
+          }}
+        />
+      )}
+      {showTour && <TourGuide onFinish={() => setShowTour(false)} />}
     </>
   );
 }
