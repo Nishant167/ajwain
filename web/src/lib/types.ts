@@ -139,4 +139,5 @@ export type ProductivityScore = {
   score: number;
   breakdown: ScoreBreakdown;
   trend: { date: string; score: number }[];
+  hasEnoughData: boolean;
 };

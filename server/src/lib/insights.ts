@@ -179,6 +179,7 @@ export type ProductivityScoreResponse = {
   score: number;
   breakdown: ScoreBreakdown;
   trend: { date: string; score: number }[];
+  hasEnoughData: boolean;
 };
 
 export function getProductivityScore(userId: string): ProductivityScoreResponse {
@@ -199,7 +200,16 @@ export function getProductivityScore(userId: string): ProductivityScoreResponse 
     if (asOf === today) todayResult = result;
   }
 
-  return { score: todayResult.score, breakdown: todayResult.breakdown, trend };
+  // A brand-new (or just-reset) account has no issues and no logged minutes
+  // at all — every sub-score is a neutral placeholder rather than something
+  // actually measured yet. Showing "49" with a confident-looking breakdown
+  // in that state reads as fake/static data, which is exactly what this
+  // account is supposed to not have. Flag it so the frontend can say
+  // "not enough data yet" instead of a number with nothing behind it.
+  const hasAnyWorklog = !!db.prepare('SELECT 1 FROM worklog WHERE user_id = ? LIMIT 1').get(userId);
+  const hasEnoughData = issues.length > 0 || hasAnyWorklog;
+
+  return { score: todayResult.score, breakdown: todayResult.breakdown, trend, hasEnoughData };
 }
 
 const PRIORITY_RANK: Record<string, number> = { highest: 0, high: 1, medium: 2, low: 3 };

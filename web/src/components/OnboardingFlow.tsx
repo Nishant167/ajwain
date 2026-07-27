@@ -44,9 +44,8 @@ export function OnboardingFlow({ onFinish }: { onFinish: () => void }) {
           <>
             <h2 className="dialog-title">Welcome to ajwa-in</h2>
             <p className="setting-hint" style={{ marginBottom: 20 }}>
-              Plan what you need to study, then log the hours you actually put in. No sample
-              data, no fake board — you start from a blank one and build it around what you're
-              actually taking this term.
+              Plan what you need to study, then log the hours you actually put in. Let's set up
+              your first group so you can start adding what you're working on.
             </p>
             <div className="dialog-actions">
               <button className="btn btn-primary" onClick={() => setStep(1)}>

@@ -71,6 +71,7 @@ export function AppShell({
   const [creating, setCreating] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState<boolean | null>(null);
   const [showTour, setShowTour] = useState(false);
+  const [avatarMenuOpen, setAvatarMenuOpen] = useState(false);
 
   useEffect(() => {
     if (!loading && showOnboarding === null) {
@@ -93,10 +94,20 @@ export function AppShell({
         e.preventDefault();
         document.getElementById('global-search')?.focus();
       }
+      if (e.key === 'Escape') setAvatarMenuOpen(false);
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
+
+  useEffect(() => {
+    if (!avatarMenuOpen) return;
+    function onClick(e: MouseEvent) {
+      if (!(e.target as HTMLElement).closest('.avatar-menu-wrap')) setAvatarMenuOpen(false);
+    }
+    window.addEventListener('click', onClick);
+    return () => window.removeEventListener('click', onClick);
+  }, [avatarMenuOpen]);
 
   const initials = (user?.name ?? 'You')
     .split(' ')
@@ -182,9 +193,35 @@ export function AppShell({
           )}
         </button>
 
-        <button className="avatar" title={`${user?.name} — sign out`} onClick={signOut}>
-          {initials}
-        </button>
+        <div className="avatar-menu-wrap">
+          <button
+            className="avatar"
+            aria-haspopup="true"
+            aria-expanded={avatarMenuOpen}
+            title={user?.name}
+            onClick={() => setAvatarMenuOpen((o) => !o)}
+          >
+            {initials}
+          </button>
+          {avatarMenuOpen && (
+            <div className="avatar-menu">
+              <div className="avatar-menu-name">{user?.name}</div>
+              <div className="avatar-menu-email">{user?.email}</div>
+              <button
+                className="avatar-menu-item"
+                onClick={() => {
+                  setAvatarMenuOpen(false);
+                  navigate('/settings');
+                }}
+              >
+                Settings
+              </button>
+              <button className="avatar-menu-item danger" onClick={signOut}>
+                Sign out
+              </button>
+            </div>
+          )}
+        </div>
       </header>
 
       <div className="shell">
@@ -250,6 +287,7 @@ export function AppShell({
           {ICONS.review} Review{dueCount > 0 ? ` (${dueCount})` : ''}
         </NavLink>
         <NavLink to="/focus" data-tour="focus">{ICONS.focus} Focus</NavLink>
+        <NavLink to="/settings">{ICONS.settings} Settings</NavLink>
       </nav>
 
       {creating && <CreateIssueDialog onClose={() => setCreating(false)} />}

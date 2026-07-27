@@ -148,6 +148,10 @@ export function DashboardView() {
           <h3>Productivity score</h3>
           {insightsLoading || !score ? (
             <p className="empty-note">Crunching the numbers…</p>
+          ) : !score.hasEnoughData ? (
+            <p className="empty-note">
+              Not enough data yet. Log a focus block or two and a score will show up here.
+            </p>
           ) : (
             <>
               <div className="score-top">
